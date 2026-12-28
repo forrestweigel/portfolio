@@ -50,9 +50,21 @@ const projects = [
 ]
 
 const experience = [
-  ["Freelance development", "Build websites and content management tools that let clients publish updates independently."],
-  ["Delta Air Lines", "Combined business analysis and full-stack development to turn requirements into software for Delta Vacations."],
-  ["Education", "Bachelor’s degree in Computer Science"],
+  {
+    role: "Senior Engineer",
+    company: "Trinity Bend Solutions Inc.",
+    description: "Lead frontend development from design through delivery. Translate user feedback into engineering tasks and demonstrate new features to senior stakeholders.",
+  },
+  {
+    role: "Freelance Developer",
+    company: "Eldrx LLC",
+    description: "Built websites and content management tools through my own company so clients could publish updates independently.",
+  },
+  {
+    role: "Business Analysis & Full-Stack Development",
+    company: "Delta Air Lines",
+    description: "Worked with Delta Vacations to translate business requirements into software.",
+  },
 ]
 
 const skills = [
@@ -164,16 +176,30 @@ export default function Portfolio() {
           <div className="wrap pair">
             <div id="about">
               <h2>Experience</h2>
-              <div>
-                <h3>Senior Engineer · Trinity Bend Solutions Inc.</h3>
-                <Badge variant="secondary">Active Top Secret clearance</Badge>
-                <p>Lead frontend development from design through delivery. Translate user feedback into engineering tasks and demonstrate new features to senior stakeholders.</p>
-              </div>
-              {experience.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}
+              {experience.map(({ role, company, description }) => (
+                <div key={company}>
+                  <h3>{role} · {company}</h3>
+                  <p>{description}</p>
+                </div>
+              ))}
             </div>
-            <div>
-              <h2>Skills</h2>
-              {skills.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}
+            <div id="qualifications">
+              <h2>Qualifications</h2>
+              <Badge variant="secondary">Active Top Secret clearance · SCI eligible</Badge>
+              <h3>Education</h3>
+              <ul>
+                <li>Master’s coursework in Computer Science · Georgia Tech</li>
+                <li>Bachelor’s degree in Computer Science · Minot State University</li>
+              </ul>
+              <h3>Technical skills</h3>
+              <dl>
+                {skills.map(([category, tools]) => (
+                  <div key={category}>
+                    <dt>{category}</dt>
+                    <dd>{tools}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
