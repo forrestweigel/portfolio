@@ -149,11 +149,12 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .project-grid { grid-template-columns: 1fr; }
 }
 .pair { grid-template-columns: repeat(2,1fr); gap: 6%; }
+.project-role { color: hsl(var(--primary)); font-weight: 600; }
+#qualifications ul { list-style: disc; padding-inline-start: 1.2em; }
 #qualifications li { text-wrap: pretty; }
-#qualifications li + li, #qualifications dl > div + div { margin-top: 8px; }
-#qualifications dt, #qualifications dd { display: inline; }
-#qualifications dt { font-weight: 600; color: hsl(var(--foreground)); }
-#qualifications dt::after { content: " · "; color: hsl(var(--primary)); }
+#qualifications li::marker { color: hsl(var(--primary)); }
+#qualifications li + li { margin-top: 6px; }
+#qualifications strong { color: hsl(var(--foreground)); }
 #experience h3 { margin-top: 24px; font-size: 18px; text-wrap: balance; }
 .sites { grid-template-columns: repeat(2,1fr); gap: 28px 20px; font-size: 15px; }
 .sites img { border: 1px solid hsl(var(--border)); border-radius: 10px; margin-bottom: 18px; }

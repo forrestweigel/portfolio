@@ -4,7 +4,6 @@ import {
   Layers, Mail, MapPin, PanelsTopLeft, SlidersHorizontal, Users, type LucideIcon,
 } from "lucide-react"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   NavigationMenu,
@@ -37,7 +36,7 @@ const leadership = [
 
 type Project = {
   title: string
-  topic: string
+  role: string
   description: string
   Icon: LucideIcon
   screenshot?: { src: string; alt: string }
@@ -47,26 +46,26 @@ const projects: Project[] = [
   {
     title: "Army Intelligence Application",
     Icon: PanelsTopLeft,
-    topic: "Interface design",
-    description: "An interface for reviewing intelligence information, with a focus on keeping individual details in context.",
+    role: "Lead Frontend Developer",
+    description: "Designed the entire interface for reviewing intelligence information and led frontend development. Made the technical and design decisions that shaped how users navigate and interpret the data.",
   },
   {
     title: "Data Collection Software",
     Icon: Database,
-    topic: "Architecture",
-    description: "A platform that converts incoming data to a common format so users can review multiple sources in one place.",
+    role: "Software Architect & Project Lead",
+    description: "Designed a common data format so users could review multiple sources in one interface. Managed delivery, from creating and assigning tasks to coordinating tests and data collection events.",
   },
   {
     title: "Stalker Setup Application",
     Icon: SlidersHorizontal,
-    topic: "User experience",
-    description: "A setup tool that guides users through configuration choices for Stalker.",
+    role: "Application Architect",
+    description: "Gathered requirements directly from users in the field and designed the application architecture from the ground up. The tool guides users through Stalker configuration.",
   },
   {
     title: "Delta Call Center Dashboard",
     Icon: ChartNoAxesCombined,
-    topic: "Performance tracking",
-    description: "A personal dashboard where Delta call center employees could review hours worked and track their own performance metrics.",
+    role: "Cloud Migration Lead",
+    description: "Led a multinational team moving all Delta Vacations internal tools to the cloud and migrating from Classic ASP to .NET. Redesigned personal dashboards so call center employees could review hours and track performance metrics in one place.",
   },
 ]
 
@@ -178,7 +177,7 @@ export default function Portfolio() {
           <h2>Application projects</h2>
           <p className="work-intro">These applications are private. Ask me about the design and engineering decisions behind them.</p>
           <div className="project-grid">
-            {projects.map(({ topic, title, description, Icon, screenshot }) => (
+            {projects.map(({ role, title, description, Icon, screenshot }) => (
               <Card key={title}>
                 {screenshot ? (
                   <AspectRatio ratio={16 / 9}>
@@ -196,8 +195,8 @@ export default function Portfolio() {
                   </div>
                 )}
                 <CardHeader>
-                  <div><Badge variant="secondary">{topic}</Badge></div>
                   <CardTitle><h3>{title}</h3></CardTitle>
+                  <p className="project-role">{role}</p>
                 </CardHeader>
                 <CardContent>
                   <p>{description}</p>
@@ -219,21 +218,21 @@ export default function Portfolio() {
             </div>
             <div id="qualifications">
               <h2>Qualifications</h2>
-              <Badge variant="secondary">Active Top Secret clearance · SCI eligible</Badge>
+              <h3>Security clearance</h3>
+              <ul>
+                <li>Active Top Secret · SCI eligible</li>
+              </ul>
               <h3>Education</h3>
               <ul>
                 <li>Master’s coursework in Computer Science · Georgia Tech</li>
                 <li>Bachelor’s degree in Computer Science · Minot State University</li>
               </ul>
               <h3>Technical skills</h3>
-              <dl>
+              <ul>
                 {skills.map(([category, tools]) => (
-                  <div key={category}>
-                    <dt>{category}</dt>
-                    <dd>{tools}</dd>
-                  </div>
+                  <li key={category}><strong>{category}</strong> · {tools}</li>
                 ))}
-              </dl>
+              </ul>
             </div>
           </div>
         </section>
