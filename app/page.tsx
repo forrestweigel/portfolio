@@ -1,5 +1,9 @@
 import Image from "next/image"
-import { ArrowDown, ArrowUpRight, GitPullRequest, Layers, Mail, MapPin, Users } from "lucide-react"
+import {
+  ArrowDown, ArrowUpRight, ChartNoAxesCombined, Database, GitPullRequest,
+  Layers, Mail, MapPin, PanelsTopLeft, SlidersHorizontal, Users, type LucideIcon,
+} from "lucide-react"
+import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -31,21 +35,38 @@ const leadership = [
   },
 ]
 
-const projects = [
+type Project = {
+  title: string
+  topic: string
+  description: string
+  Icon: LucideIcon
+  screenshot?: { src: string; alt: string }
+}
+
+const projects: Project[] = [
   {
     title: "Army Intelligence Application",
+    Icon: PanelsTopLeft,
     topic: "Interface design",
     description: "An interface for reviewing intelligence information, with a focus on keeping individual details in context.",
   },
   {
     title: "Data Collection Software",
+    Icon: Database,
     topic: "Architecture",
     description: "A platform that converts incoming data to a common format so users can review multiple sources in one place.",
   },
   {
     title: "Stalker Setup Application",
+    Icon: SlidersHorizontal,
     topic: "User experience",
     description: "A setup tool that guides users through configuration choices for Stalker.",
+  },
+  {
+    title: "Delta Call Center Dashboard",
+    Icon: ChartNoAxesCombined,
+    topic: "Performance tracking",
+    description: "A personal dashboard where Delta call center employees could review hours worked and track their own performance metrics.",
   },
 ]
 
@@ -63,7 +84,7 @@ const experience = [
   {
     role: "Business Analysis & Full-Stack Development",
     company: "Delta Air Lines",
-    description: "Worked with Delta Vacations to translate business requirements into software.",
+    description: "Translated business requirements into software for Delta Vacations. Built a dashboard for call center employees to track their hours and performance.",
   },
 ]
 
@@ -154,11 +175,26 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="projects" className="wrap">
-          <h2>Selected work</h2>
+          <h2>Application projects</h2>
           <p className="work-intro">These applications are private. Ask me about the design and engineering decisions behind them.</p>
           <div className="project-grid">
-            {projects.map(({ topic, title, description }) => (
+            {projects.map(({ topic, title, description, Icon, screenshot }) => (
               <Card key={title}>
+                {screenshot ? (
+                  <AspectRatio ratio={16 / 9}>
+                    <Image
+                      src={screenshot.src}
+                      alt={screenshot.alt}
+                      fill
+                      sizes="(max-width: 700px) 89vw, (max-width: 1260px) 45vw, 550px"
+                      className="rounded-t-lg object-contain"
+                    />
+                  </AspectRatio>
+                ) : (
+                  <div className="project-art" aria-hidden="true">
+                    <Icon size={48} strokeWidth={1.5} />
+                  </div>
+                )}
                 <CardHeader>
                   <div><Badge variant="secondary">{topic}</Badge></div>
                   <CardTitle><h3>{title}</h3></CardTitle>
