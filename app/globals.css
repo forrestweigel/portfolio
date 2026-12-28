@@ -143,7 +143,7 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 #qualifications dt { font-weight: 600; color: hsl(var(--foreground)); }
 #qualifications dt::after { content: " · "; color: hsl(var(--primary)); }
 #experience h3 { margin-top: 24px; font-size: 18px; text-wrap: balance; }
-.sites { grid-template-columns: repeat(4,1fr); gap: 28px 20px; font-size: 15px; }
+.sites { grid-template-columns: repeat(2,1fr); gap: 28px 20px; font-size: 15px; }
 .sites img { border: 1px solid hsl(var(--border)); border-radius: 10px; margin-bottom: 18px; }
 .sites h3 { font-size: 19px; color: hsl(var(--primary)); }
 .sites svg { display: inline; }
@@ -155,7 +155,6 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 #contact a { display: inline-block; margin-top: 20px; font-size: clamp(20px, 3vw, 30px); color: hsl(var(--secondary)); text-decoration: underline; text-underline-offset: 6px; }
 footer { text-align: center; padding: 22px 0; font-size: 14px; }
 @media (max-width: 960px) {
-  .sites { grid-template-columns: repeat(2,1fr); }
   .brand { font-size: 17px; }
   .role { max-width: 30ch; }
   .role::first-line { line-height: 1.4; }

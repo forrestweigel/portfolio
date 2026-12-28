@@ -75,10 +75,8 @@ const skills = [
 ]
 
 const sites = [
-  ["Hope Forest CMS", "A content management system for staff to update pages and publish events.", "hopeforest", "hopeforestnd.com"],
   ["Armada Community", "A shared workspace for community members to coordinate projects and track progress.", "armada", "armada.community"],
   ["Trinity Bend Solutions", "A company website introducing Trinity Bend’s software, AI analytics and cloud integration services.", "TBSI", "trinitybend.com"],
-  ["Weigel’s Global", "A Ghost publication that brings articles and videos together in one place.", "weigelsglobal", "weigelsglobal.com"],
 ]
 
 const logos: { name: string; image: string }[] = [
@@ -208,7 +206,7 @@ export default function Portfolio() {
           <div className="sites">
             {sites.map(([title, text, image, domain]) => (
               <article key={domain}>
-                <Image src={`/sites/${image}.png`} width={2880} height={1556} sizes="(max-width: 540px) 92vw, (max-width: 960px) 45vw, 270px" alt={`${title} homepage`} />
+                <Image src={`/sites/${image}.png`} width={2880} height={1556} sizes="(max-width: 540px) 89vw, (max-width: 1260px) 45vw, 550px" alt={`${title} homepage`} />
                 <h3><a href={`https://www.${domain}/`}>{title} <ArrowUpRight size={17} aria-hidden /></a></h3>
                 <p>{text}</p>
               </article>
