@@ -163,7 +163,7 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 #logos { margin: 48px 0 22px; font-size: 26px; }
 .gallery { grid-template-columns: repeat(7,1fr); gap: 16px; justify-items: center; }
 .gallery img { width: 100%; max-width: 120px; aspect-ratio: 1; object-fit: contain; }
-.contact-row, .footer-row, .footer-row p, .contact-email, .contact-email a {
+.contact-row, .footer-row, .footer-row p, .contact-email {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -173,21 +173,18 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .contact-row h2 { font-size: clamp(38px, 4vw, 56px); margin-bottom: 10px; }
 .contact-row h2 span { color: var(--logo-cyan); }
 .contact-row p { max-width: 46ch; text-wrap: pretty; }
-.contact-email { position: relative; color: hsl(var(--primary)); }
-.contact-email a {
-  font-size: clamp(16px, 2.2vw, 28px);
+.contact-email {
+  color: hsl(var(--primary));
+  font-size: clamp(16px, 1.6vw, 22px);
   font-weight: 600;
   letter-spacing: -.03em;
   gap: 6px;
   border-bottom: 1px solid var(--logo-light);
 }
-.contact-email a:hover { border-color: currentColor; }
-.contact-email [role="status"] { position: absolute; top: 100%; right: 0; font-size: 14px; }
+.contact-email:hover { border-color: currentColor; }
 .footer-row { padding-block: 20px; font-size: 14px; color: hsl(var(--foreground)); }
 @media (max-width: 760px) {
   .contact-row { flex-direction: column; align-items: flex-start; }
-  .contact-email { gap: 8px; }
-  .contact-email a { font-size: clamp(16px, 5vw, 24px); }
   .footer-row, .footer-row p { gap: 6px; font-size: 13px; }
 }
 @media (max-width: 960px) {

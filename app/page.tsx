@@ -11,7 +11,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
-import { CopyEmail } from "@/components/copy-email"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 
@@ -264,10 +263,9 @@ export default function Portfolio() {
               <h2>Let’s talk<span>.</span></h2>
               <p>Open to engineering leadership roles, remote work and relocation.</p>
             </div>
-            <div className="contact-email">
-              <a href={`mailto:${email}`}>{email} <ArrowUpRight aria-hidden /></a>
-              <CopyEmail email={email} />
-            </div>
+            <a className="contact-email" href={`mailto:${email}`}>
+              {email} <ArrowUpRight size={18} aria-hidden />
+            </a>
           </div>
           <Separator />
           <div className="footer-row">
