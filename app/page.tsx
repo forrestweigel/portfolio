@@ -19,37 +19,38 @@ const navigation = [
 const leadership = [
   {
     Icon: Layers, title: "Leading delivery",
-    text: "I designed the architecture for a data collection platform, divided the work among four other developers and tracked progress against milestones.",
+    text: "I turn requirements into a technical plan, divide the work across the team and track progress against milestones.",
   },
   {
-    Icon: Users, title: "Growing engineers",
-    text: "I helped interview four junior developers. I now meet with each of them weekly, review their code and approve changes.",
+    Icon: Users, title: "Mentoring developers",
+    text: "I interview junior developers and mentor them through weekly one-on-ones and code reviews.",
   },
   {
-    Icon: GitPullRequest, title: "Improving releases",
-    text: "I introduced a branching workflow and automated code scanning, quality checks, builds, semantic versioning and deployments in GitLab.",
+    Icon: GitPullRequest, title: "Improving workflows",
+    text: "I look for repetitive tasks the team can automate, from code checks to deployments, so developers can spend more time building software.",
   },
 ]
 
 const projects = [
   {
-    role: "Architecture and team lead",
-    title: "One interface for multiple data sources",
-    problem: "Each source delivered data in a different format.",
-    decision: "I defined a common format and a transformation step for each source. I split implementation across our five-person team.",
-    result: "Users could review incoming data from every source in the same interface.",
+    title: "Army Intelligence Application",
+    topic: "Interface design",
+    description: "How do you help people find the details they need without losing sight of the big picture?",
   },
   {
-    role: "Engineering practices",
-    title: "Quality checks built into delivery",
-    problem: "Developers committed changes directly to the main branch.",
-    decision: "I moved development to separate branches and configured GitLab to check code and automate releases.",
-    result: "The pipeline ran scans and quality checks, built each release, assigned a version and deployed it.",
+    title: "Data Collection Software",
+    topic: "Architecture",
+    description: "How can people review data in one interface when every source uses a different format?",
+  },
+  {
+    title: "Stalker Setup Application",
+    topic: "User experience",
+    description: "How do you guide someone through setup without overwhelming them with choices?",
   },
 ]
 
 const experience = [
-  ["Senior Engineer", "I lead frontend development, turn user requirements into engineering tasks and demonstrate software to senior stakeholders."],
+  ["Senior Engineer", "I lead frontend development, work with users to understand their needs and demonstrate the software to stakeholders."],
   ["Freelance development", "I build websites and content management tools that let clients update their own pages."],
   ["Delta Air Lines", "I worked in business analysis and full-stack development for Delta Vacations, translating business needs into software."],
   ["Education", "Bachelor’s degree in Computer Science"],
@@ -121,7 +122,7 @@ export default function Portfolio() {
           <div className="bio">
             <h1>Forrest Weigel</h1>
             <p className="role">Senior Engineer <span>·</span> Technical Leadership &amp; Product Design</p>
-            <p className="summary">I design applications that make complex data easier to use. I led a five-person development team and now mentor four junior engineers in weekly one-on-ones.</p>
+            <p className="summary">I lead software teams, mentor developers and design applications that make complex data easier to use.</p>
             <p className="location"><MapPin size={17} aria-hidden />Open to roles across Florida and remote US teams.</p>
             <div className="actions">
               <Button asChild size="lg"><a href="#projects">See my work <ArrowDown aria-hidden /></a></Button>
@@ -145,16 +146,16 @@ export default function Portfolio() {
         </section>
         <section id="projects" className="wrap">
           <h2>Selected work</h2>
-          <div className="pair">
-            {projects.map(({ role, title, problem, decision, result }) => (
+          <p className="work-intro">These applications aren’t public, but I’m happy to talk through my work on each one.</p>
+          <div className="project-grid">
+            {projects.map(({ topic, title, description }) => (
               <Card key={title}>
                 <CardHeader>
-                  <div><Badge variant="secondary">{role}</Badge></div>
+                  <div><Badge variant="secondary">{topic}</Badge></div>
                   <CardTitle><h3>{title}</h3></CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p>{problem} {decision}</p>
-                  <p className="result"><strong>Result</strong> {result}</p>
+                  <p>{description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -193,7 +194,7 @@ export default function Portfolio() {
         <section id="contact">
           <div className="wrap">
             <h2>Let’s talk</h2>
-            <p>Looking for a technical lead who can own delivery and mentor engineers?</p>
+            <p>Looking for someone to lead a software project or help your engineering team grow?</p>
             <a href={`mailto:${email}`}>{email}</a>
           </div>
         </section>

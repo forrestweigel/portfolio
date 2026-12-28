@@ -129,10 +129,14 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .tint { background: color-mix(in srgb, var(--logo-light) 10%, white); }
 .columns, .pair, .sites, .gallery { display: grid; gap: 4%; grid-template-columns: repeat(3,1fr); }
 .columns svg { margin-bottom: 16px; }
-#projects h3 { font: inherit; text-wrap: balance; }
+#projects h2 { margin-bottom: 12px; }
+.work-intro { margin-bottom: 28px; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+#projects h3 { font: inherit; line-height: 1.15; text-wrap: balance; }
+@media (max-width: 860px) {
+  .project-grid { grid-template-columns: 1fr; }
+}
 .pair { grid-template-columns: repeat(2,1fr); gap: 6%; }
-.result { border-left: 3px solid var(--logo-cyan); padding-left: 16px; margin-top: 18px; }
-.result strong { color: hsl(var(--primary)); margin-right: 6px; }
 #experience h3 { margin-top: 24px; font-size: 18px; }
 .sites { grid-template-columns: repeat(4,1fr); gap: 28px 20px; font-size: 15px; }
 .sites img { border: 1px solid hsl(var(--border)); border-radius: 10px; margin-bottom: 18px; }
