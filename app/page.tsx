@@ -1,5 +1,13 @@
 import Image from "next/image"
 import { ArrowDown, ArrowUpRight, GitPullRequest, Layers, Mail, MapPin, Users } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu"
 import { Button } from "@/components/ui/button"
 
 const email = "forrest.weigel@gmail.com"
@@ -82,13 +90,28 @@ export default function Portfolio() {
   return (
     <>
       <header id="hero">
-        <nav className="wrap" aria-label="Main">
+        <div className="wrap masthead">
           <a href="#hero" className="brand" aria-label="Forrest Weigel home">
             <Image src="/logo.svg" width={29} height={38} alt="Forrest Weigel monogram" />
             Forrest Weigel
           </a>
-          {navigation.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        </nav>
+          <NavigationMenu aria-label="Main">
+            <NavigationMenuList>
+              {navigation.map(([label, id]) => (
+                <NavigationMenuItem key={id}>
+                  <Button
+                    asChild
+                    variant={id === "contact" ? "outline" : "ghost"}
+                    size="sm"
+                    className="max-md:px-1 max-md:text-xs"
+                  >
+                    <NavigationMenuLink href={`#${id}`}>{label}</NavigationMenuLink>
+                  </Button>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
       </header>
       <main>
         <section className="wrap intro">
@@ -124,12 +147,16 @@ export default function Portfolio() {
           <h2>Selected work</h2>
           <div className="pair">
             {projects.map(({ role, title, problem, decision, result }) => (
-              <article key={title}>
-                <p className="label">{role}</p>
-                <h3>{title}</h3>
-                <p>{problem} {decision}</p>
-                <p className="result"><strong>Result</strong> {result}</p>
-              </article>
+              <Card key={title}>
+                <CardHeader>
+                  <div><Badge variant="secondary">{role}</Badge></div>
+                  <CardTitle><h3>{title}</h3></CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>{problem} {decision}</p>
+                  <p className="result"><strong>Result</strong> {result}</p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </section>
