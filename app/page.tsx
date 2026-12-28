@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/navigation-menu"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
+import { LogoGallery } from "@/components/logo-gallery"
 import { MobileNavigation } from "@/components/mobile-navigation"
 
 const email = "forrest.weigel@gmail.com"
@@ -125,7 +126,6 @@ export default function Portfolio() {
         <div className="wrap masthead">
           <a href="#hero" className="brand" aria-label="Forrest Weigel home">
             <Image src="/logo.svg" width={29} height={38} alt="Forrest Weigel monogram" />
-            Forrest Weigel
           </a>
           <MobileNavigation links={navigation} />
           <NavigationMenu aria-label="Main" className="hidden md:flex">
@@ -250,11 +250,7 @@ export default function Portfolio() {
             ))}
           </div>
           <h3 id="logos">Logo design</h3>
-          <div className="gallery">
-            {logos.map(({ name, image }) => (
-              <Image key={name} src={image} alt={`${name} logo`} width={120} height={120} sizes="(max-width: 700px) min(120px, calc((89vw - 30px) / 4)), min(120px, calc((89vw - 96px) / 7))" />
-            ))}
-          </div>
+          <LogoGallery logos={logos} />
         </section>
       </main>
       <footer id="contact" className="tint">
