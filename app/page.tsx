@@ -14,6 +14,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 import { LogoGallery } from "@/components/logo-gallery"
+import { PortfolioMotion } from "@/components/portfolio-motion"
 import { MobileNavigation } from "@/components/mobile-navigation"
 
 const email = "forrest.weigel@gmail.com"
@@ -122,13 +123,14 @@ const logos: { name: string; image: string }[] = [
 export default function Portfolio() {
   return (
     <>
-      <header id="hero">
+      <header>
+        <PortfolioMotion />
         <div className="wrap masthead">
           <a href="#hero" className="brand" aria-label="Forrest Weigel home">
             <Image src="/logo.svg" width={29} height={38} alt="Forrest Weigel monogram" />
           </a>
           <MobileNavigation links={navigation} />
-          <NavigationMenu aria-label="Main" className="hidden md:flex">
+          <NavigationMenu aria-label="Main" className="desktop-nav hidden md:flex">
             <NavigationMenuList>
               {navigation.map(([label, id]) => (
                 <NavigationMenuItem key={id}>
@@ -143,10 +145,11 @@ export default function Portfolio() {
               ))}
             </NavigationMenuList>
           </NavigationMenu>
+          <span className="nav-marker" aria-hidden hidden />
         </div>
       </header>
       <main>
-        <section className="wrap intro">
+        <section id="hero" className="wrap intro">
           <div className="portrait">
             <Image priority src="/headshot.jpg" alt="Portrait of Forrest Weigel" width={720} height={1080} sizes="(max-width: 700px) 88px, 360px" />
           </div>
@@ -243,7 +246,9 @@ export default function Portfolio() {
           <div className="sites">
             {sites.map(([title, text, image, domain]) => (
               <article key={domain}>
-                <Image src={`/sites/${image}.png`} width={2880} height={1556} sizes="(max-width: 540px) 89vw, (max-width: 1260px) 45vw, 550px" alt={`${title} homepage`} />
+                <div className="site-preview">
+                  <Image src={`/sites/${image}.png`} width={2880} height={1556} sizes="(max-width: 540px) 89vw, (max-width: 1260px) 45vw, 550px" alt={`${title} homepage`} />
+                </div>
                 <h3><a href={`https://www.${domain}/`}>{title} <ArrowUpRight size={17} aria-hidden /></a></h3>
                 <p>{text}</p>
               </article>
