@@ -37,7 +37,6 @@ function LogoPreview({ name, image }: Logo) {
       </DialogTrigger>
       <DialogContent
         className="logo-preview"
-        style={origin}
         aria-describedby={undefined}
         ref={panel => {
           if (panel && thumbnail.current) {
@@ -48,7 +47,9 @@ function LogoPreview({ name, image }: Logo) {
         }}
       >
         <DialogTitle className="sr-only">{name} logo</DialogTitle>
-        <Image src={image} alt={`${name} logo`} fill sizes="min(88vw, 74dvh, 640px)" loading="eager" />
+        <div className="logo-art" style={origin}>
+          <Image src={image} alt={`${name} logo`} fill sizes="min(88vw, 74dvh, 640px)" loading="eager" />
+        </div>
       </DialogContent>
     </Dialog>
   )

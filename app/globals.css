@@ -167,39 +167,56 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .logo-preview[role="dialog"][data-state] {
   --size: min(88vw, 74dvh, 640px, 100dvh - 104px);
-  --from-tile: translate(calc(var(--tile-x) - 50vw - 50%), calc(var(--tile-y) - 50vh - 50%))
-    scale(var(--tile-scale));
+  inset: 0;
+  margin: auto;
   width: var(--size);
+  height: var(--size);
   max-width: none;
-  aspect-ratio: 1;
   padding: 0;
   border: none;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
   animation: none;
 }
-.logo-preview img { object-fit: contain; border-radius: inherit; }
-.logo-preview > button {
-  top: -46px;
-  right: 0;
-  padding: 10px;
-  background: white;
-  color: hsl(var(--foreground));
-  border-radius: 50%;
-  opacity: 1;
+.logo-art {
+  --from-tile: translate(calc(var(--tile-x) - 50vw), calc(var(--tile-y) - 50vh))
+    scale(var(--tile-scale));
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: white center / contain no-repeat;
 }
+.logo-art img { object-fit: contain; border-radius: inherit; }
+.logo-preview[role="dialog"] > button {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: white;
+  opacity: 1;
+  box-shadow: none;
+}
+.logo-preview > button svg { width: 28px; height: 28px; stroke-width: 1.75; }
+.logo-preview > button:hover { color: hsl(var(--secondary)); }
+.logo-preview[role="dialog"] > button:focus-visible { outline: 2px solid white; }
 @keyframes expand-logo {
   from { transform: var(--from-tile); }
-  to { transform: translate(-50%, -50%); }
 }
 @keyframes collapse-logo {
-  from { transform: translate(-50%, -50%); }
   to { transform: var(--from-tile); }
 }
+@keyframes fade-viewer {
+  to { opacity: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .logo-preview[role="dialog"][data-state="open"] { animation: expand-logo 350ms cubic-bezier(.2,.75,.25,1); }
-  .logo-preview[role="dialog"][data-state="closed"] { animation: collapse-logo 220ms ease-in; }
+  .logo-preview[data-state="open"] .logo-art { animation: expand-logo 350ms cubic-bezier(.2,.75,.25,1); }
+  .logo-preview[data-state="closed"] .logo-art { animation: collapse-logo 220ms ease-in; }
+  .logo-preview[role="dialog"][data-state="closed"] { animation: fade-viewer 220ms ease-in; }
 }
 .contact-row, .footer-row, .footer-row p, .contact-email {
   display: flex;
