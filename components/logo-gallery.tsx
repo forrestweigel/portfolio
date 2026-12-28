@@ -6,6 +6,30 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/
 
 type Logo = { name: string; image: string }
 
+// Mounted with the dialog so every opening waits for its own full-size image.
+function LogoArtwork({ name, image, origin }: Logo & { origin?: CSSProperties }) {
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
+
+  if (status === "error") {
+    return <p role="alert" className="m-auto text-white">Couldn’t load the larger logo.</p>
+  }
+
+  return (
+    <div className="logo-art" data-status={status} style={origin}>
+      <Image
+        src={image}
+        alt={`${name} logo`}
+        fill
+        sizes="min(88vw, 74dvh, 640px)"
+        loading="eager"
+        fetchPriority="high"
+        onLoad={() => setStatus("ready")}
+        onError={() => setStatus("error")}
+      />
+    </div>
+  )
+}
+
 function LogoPreview({ name, image }: Logo) {
   const thumbnail = useRef<HTMLImageElement>(null)
   const [origin, setOrigin] = useState<CSSProperties>()
@@ -18,8 +42,7 @@ function LogoPreview({ name, image }: Logo) {
     setOrigin({
       "--tile-x": `${rect.left + rect.width / 2}px`,
       "--tile-y": `${rect.top + rect.height / 2}px`,
-      // Show the cached thumbnail immediately while the larger image loads.
-      backgroundImage: `url("${img.currentSrc}")`,
+      "--thumbnail": `url("${img.currentSrc}")`,
     } as CSSProperties)
   }
 
@@ -47,9 +70,7 @@ function LogoPreview({ name, image }: Logo) {
         }}
       >
         <DialogTitle className="sr-only">{name} logo</DialogTitle>
-        <div className="logo-art" style={origin}>
-          <Image src={image} alt={`${name} logo`} fill sizes="min(88vw, 74dvh, 640px)" loading="eager" />
-        </div>
+        <LogoArtwork name={name} image={image} origin={origin} />
       </DialogContent>
     </Dialog>
   )
