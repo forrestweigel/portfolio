@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { indexable, origin } from "./site"
 import "./globals.css"
 
-const title = "Forrest Weigel | Senior Engineer & Technical Leadership"
+const title = "Forrest Weigel Portfolio"
 const description = "Forrest Weigel leads software delivery, mentors engineers and designs interfaces for complex data. Explore his architecture, UX and engineering work."
 
 export const metadata: Metadata = {

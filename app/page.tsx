@@ -251,7 +251,7 @@ export default function Portfolio() {
           <h3 id="logos">Logo design</h3>
           <div className="gallery">
             {logos.map(({ name, image }) => (
-              <Image key={name} src={image} alt={`${name} logo`} width={120} height={120} sizes="120px" />
+              <Image key={name} src={image} alt={`${name} logo`} width={120} height={120} sizes="(max-width: 700px) min(120px, calc((89vw - 30px) / 4)), min(120px, calc((89vw - 96px) / 7))" />
             ))}
           </div>
         </section>
