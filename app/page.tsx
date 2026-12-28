@@ -1,6 +1,6 @@
 import Image from "next/image"
 import {
-  ArrowDown, ArrowUpRight, ChartNoAxesCombined, Database, GitPullRequest,
+  ArrowDown, ArrowUp, ArrowUpRight, ChartNoAxesCombined, Database, GitPullRequest,
   Layers, Mail, MapPin, PanelsTopLeft, SlidersHorizontal, Users, type LucideIcon,
 } from "lucide-react"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -11,6 +11,8 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
+import { CopyEmail } from "@/components/copy-email"
+import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 
 const email = "forrest.weigel@gmail.com"
@@ -254,15 +256,31 @@ export default function Portfolio() {
             ))}
           </div>
         </section>
-        <section id="contact">
-          <div className="wrap">
-            <h2>Let’s talk</h2>
-            <p>Looking for someone to lead a software project or help your engineering team grow?</p>
-            <a href={`mailto:${email}`}>{email}</a>
-          </div>
-        </section>
       </main>
-      <footer className="wrap">© {new Date().getFullYear()} Forrest Weigel</footer>
+      <footer id="contact" className="tint">
+        <div className="wrap">
+          <div className="contact-row">
+            <div>
+              <h2>Let’s talk<span>.</span></h2>
+              <p>Open to engineering leadership roles, remote work and relocation.</p>
+            </div>
+            <div className="contact-email">
+              <a href={`mailto:${email}`}>{email} <ArrowUpRight aria-hidden /></a>
+              <CopyEmail email={email} />
+            </div>
+          </div>
+          <Separator />
+          <div className="footer-row">
+            <p>
+              <Image src="/logo.svg" width={22} height={29} alt="" />
+              © {new Date().getFullYear()} Forrest Weigel
+            </p>
+            <Button asChild variant="ghost" size="sm">
+              <a href="#hero">Back to top <ArrowUp aria-hidden /></a>
+            </Button>
+          </div>
+        </div>
+      </footer>
     </>
   )
 }
