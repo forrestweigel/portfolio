@@ -19,15 +19,15 @@ const navigation = [
 const leadership = [
   {
     Icon: Layers, title: "Leading delivery",
-    text: "I turn requirements into a technical plan, divide the work across the team and track progress against milestones.",
+    text: "Turn business requirements into a technical plan, divide work across the team and track progress toward each milestone.",
   },
   {
     Icon: Users, title: "Mentoring developers",
-    text: "I interview junior developers and mentor them through weekly one-on-ones and code reviews.",
+    text: "Interview junior developers and support their growth through weekly one-on-ones and code reviews.",
   },
   {
     Icon: GitPullRequest, title: "Improving workflows",
-    text: "I look for repetitive tasks the team can automate, from code checks to deployments, so developers can spend more time building software.",
+    text: "Automate routine code checks, builds and deployments so developers have more time to build and improve features.",
   },
 ]
 
@@ -35,24 +35,23 @@ const projects = [
   {
     title: "Army Intelligence Application",
     topic: "Interface design",
-    description: "How do you help people find the details they need without losing sight of the big picture?",
+    description: "An interface for reviewing intelligence information, with a focus on keeping individual details in context.",
   },
   {
     title: "Data Collection Software",
     topic: "Architecture",
-    description: "How can people review data in one interface when every source uses a different format?",
+    description: "A platform that converts incoming data to a common format so users can review multiple sources in one place.",
   },
   {
     title: "Stalker Setup Application",
     topic: "User experience",
-    description: "How do you guide someone through setup without overwhelming them with choices?",
+    description: "A setup tool that guides users through configuration choices for Stalker.",
   },
 ]
 
 const experience = [
-  ["Senior Engineer", "I lead frontend development, work with users to understand their needs and demonstrate the software to stakeholders."],
-  ["Freelance development", "I build websites and content management tools that let clients update their own pages."],
-  ["Delta Air Lines", "I worked in business analysis and full-stack development for Delta Vacations, translating business needs into software."],
+  ["Freelance development", "Build websites and content management tools that let clients publish updates independently."],
+  ["Delta Air Lines", "Combined business analysis and full-stack development to turn requirements into software for Delta Vacations."],
   ["Education", "Bachelor’s degree in Computer Science"],
 ]
 
@@ -64,10 +63,10 @@ const skills = [
 ]
 
 const sites = [
-  ["Hope Forest CMS", "I built a content management system so staff could update pages and events.", "hopeforest", "hopeforestnd.com"],
-  ["Armada Community", "I built a community project hub for tracking work and collaborating on projects.", "armada", "armada.community"],
-  ["Trinity Bend Solutions", "I built the company website to introduce its services to prospective clients.", "TBSI", "trinitybend.com"],
-  ["Weigel’s Global", "I built a Ghost blog for publishing articles and videos.", "weigelsglobal", "weigelsglobal.com"],
+  ["Hope Forest CMS", "A content management system for staff to update pages and publish events.", "hopeforest", "hopeforestnd.com"],
+  ["Armada Community", "A shared workspace for community members to coordinate projects and track progress.", "armada", "armada.community"],
+  ["Trinity Bend Solutions", "A company website introducing Trinity Bend’s software, AI analytics and cloud integration services.", "TBSI", "trinitybend.com"],
+  ["Weigel’s Global", "A Ghost publication that brings articles and videos together in one place.", "weigelsglobal", "weigelsglobal.com"],
 ]
 
 const logos: { name: string; image: string }[] = [
@@ -123,7 +122,7 @@ export default function Portfolio() {
             <h1>Forrest Weigel</h1>
             <p className="role">Senior Engineer <span>·</span> Technical Leadership &amp; Product Design</p>
             <p className="summary">I lead software teams, mentor developers and design applications that make complex data easier to use.</p>
-            <p className="location"><MapPin size={17} aria-hidden />Open to roles across Florida and remote US teams.</p>
+            <p className="location"><MapPin size={17} aria-hidden />Open to remote work and relocation.</p>
             <div className="actions">
               <Button asChild size="lg"><a href="#projects">See my work <ArrowDown aria-hidden /></a></Button>
               <Button asChild size="lg" variant="outline"><a href={`mailto:${email}`}><Mail aria-hidden />Email Forrest</a></Button>
@@ -146,7 +145,7 @@ export default function Portfolio() {
         </section>
         <section id="projects" className="wrap">
           <h2>Selected work</h2>
-          <p className="work-intro">These applications aren’t public, but I’m happy to talk through my work on each one.</p>
+          <p className="work-intro">These applications are private. Ask me about the design and engineering decisions behind them.</p>
           <div className="project-grid">
             {projects.map(({ topic, title, description }) => (
               <Card key={title}>
@@ -165,6 +164,11 @@ export default function Portfolio() {
           <div className="wrap pair">
             <div id="about">
               <h2>Experience</h2>
+              <div>
+                <h3>Senior Engineer · Trinity Bend Solutions Inc.</h3>
+                <Badge variant="secondary">Active Top Secret clearance</Badge>
+                <p>Lead frontend development from design through delivery. Translate user feedback into engineering tasks and demonstrate new features to senior stakeholders.</p>
+              </div>
               {experience.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}
             </div>
             <div>

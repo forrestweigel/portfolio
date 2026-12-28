@@ -137,7 +137,8 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .project-grid { grid-template-columns: 1fr; }
 }
 .pair { grid-template-columns: repeat(2,1fr); gap: 6%; }
-#experience h3 { margin-top: 24px; font-size: 18px; }
+#about p { margin-top: 8px; }
+#experience h3 { margin-top: 24px; font-size: 18px; text-wrap: balance; }
 .sites { grid-template-columns: repeat(4,1fr); gap: 28px 20px; font-size: 15px; }
 .sites img { border: 1px solid hsl(var(--border)); border-radius: 10px; margin-bottom: 18px; }
 .sites h3 { font-size: 19px; color: hsl(var(--primary)); }
