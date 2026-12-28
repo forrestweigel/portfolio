@@ -193,7 +193,7 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .role::first-line { line-height: 1.4; }
 }
 @media (max-width: 700px) {
-  .masthead { flex-direction: column; padding: 12px 0 6px; gap: 6px; }
+  .masthead { min-height: 64px; }
   .brand img { width: 22px; }
   .intro { display: block; padding-block: 36px 46px; }
   .portrait { width: 88px; margin: 0 0 24px; }
@@ -212,6 +212,9 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 }
 @media (max-width: 540px) {
   .sites { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   .transition-colors { transition: none; }

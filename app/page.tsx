@@ -13,12 +13,13 @@ import {
 } from "@/components/ui/navigation-menu"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
+import { MobileNavigation } from "@/components/mobile-navigation"
 
 const email = "forrest.weigel@gmail.com"
 const navigation = [
   ["Leadership", "leadership"], ["Work", "projects"], ["Experience", "experience"],
   ["Design", "creative"], ["Contact", "contact"],
-]
+] as const
 
 const leadership = [
   {
@@ -126,7 +127,8 @@ export default function Portfolio() {
             <Image src="/logo.svg" width={29} height={38} alt="Forrest Weigel monogram" />
             Forrest Weigel
           </a>
-          <NavigationMenu aria-label="Main">
+          <MobileNavigation links={navigation} />
+          <NavigationMenu aria-label="Main" className="hidden md:flex">
             <NavigationMenuList>
               {navigation.map(([label, id]) => (
                 <NavigationMenuItem key={id}>
@@ -134,7 +136,6 @@ export default function Portfolio() {
                     asChild
                     variant={id === "contact" ? "outline" : "ghost"}
                     size="sm"
-                    className="max-md:px-1 max-md:text-xs"
                   >
                     <NavigationMenuLink href={`#${id}`}>{label}</NavigationMenuLink>
                   </Button>
