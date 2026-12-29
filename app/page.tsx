@@ -15,6 +15,7 @@ import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 import { LogoGallery } from "@/components/logo-gallery"
 import { PortfolioMotion } from "@/components/portfolio-motion"
+import { HeroLines } from "@/components/hero-lines"
 import { MobileNavigation } from "@/components/mobile-navigation"
 
 const email = "forrest.weigel@gmail.com"
@@ -150,11 +151,12 @@ export default function Portfolio() {
       </header>
       <main>
         <section id="hero" className="wrap intro">
+          <HeroLines />
           <div className="portrait">
-            <Image priority src="/headshot.jpg" alt="Portrait of Forrest Weigel" width={720} height={1080} sizes="(max-width: 700px) 88px, 360px" />
+            <Image priority src="/headshot.jpg" alt="Portrait of Forrest Weigel" width={720} height={1080} sizes="(max-width: 700px) 126px, 410px" />
           </div>
           <div className="bio">
-            <h1>Forrest Weigel</h1>
+            <h1>Forrest <span>Weigel</span></h1>
             <p className="role">Senior Engineer <span>·</span> Technical Leadership &amp; Product Design</p>
             <p className="summary">I lead software teams, mentor developers and design applications that make complex data easier to use.</p>
             <p className="location"><MapPin size={17} aria-hidden />Open to remote work and relocation.</p>

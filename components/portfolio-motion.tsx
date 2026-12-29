@@ -8,7 +8,7 @@ const spring = { stiffness: 115, damping: 19 }
 
 export function PortfolioMotion() {
   const progress = useRef<HTMLDivElement>(null)
-  const portrait = useRef<HTMLElement | null>(null)
+  const introRef = useRef<HTMLElement | null>(null)
   const { scrollYProgress } = useScroll()
   const x = useSpring(0, spring)
   const y = useSpring(0, spring)
@@ -16,8 +16,8 @@ export function PortfolioMotion() {
   useMotionValueEvent(scrollYProgress, "change", value => {
     if (progress.current) progress.current.style.transform = `scaleX(${value})`
   })
-  useMotionValueEvent(x, "change", value => portrait.current?.style.setProperty("--x", `${value}px`))
-  useMotionValueEvent(y, "change", value => portrait.current?.style.setProperty("--y", `${value}px`))
+  useMotionValueEvent(x, "change", value => introRef.current?.style.setProperty("--x", `${value}px`))
+  useMotionValueEvent(y, "change", value => introRef.current?.style.setProperty("--y", `${value}px`))
 
   useEffect(() => {
     const header = document.querySelector(".masthead")!
@@ -65,7 +65,7 @@ export function PortfolioMotion() {
 
   useEffect(() => {
     const intro = document.querySelector<HTMLElement>(".intro")!
-    portrait.current = intro.querySelector(".portrait")
+    introRef.current = intro
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)")
 
     function move(event: PointerEvent) {
