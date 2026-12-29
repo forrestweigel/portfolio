@@ -65,7 +65,7 @@ const skills = [
 ]
 
 const sites = [
-  ["Armada Community", "A community hub for tabletop gaming tools, builds, and reference guides.", "armada", "playarchivemtg.com"],
+  ["Archive", "An illustrated guide to setup and rules for a Magic: The Gathering Commander variant.", "archive", "playarchivemtg.com"],
   ["Trinity Bend Solutions", "Software, AI analytics, and cloud services for a defense technology company.", "TBSI", "www.trinitybend.com"],
 ]
 
