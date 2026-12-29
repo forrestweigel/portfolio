@@ -123,7 +123,7 @@ export default function Portfolio() {
           <div className="bio">
             <h1>Forrest <span>Weigel</span></h1>
             <p className="role">
-              <span>Senior Engineer</span> <span aria-hidden>•</span> Technical Leadership <span aria-hidden>•</span> Product Design
+              <span>Software Engineer</span> <span aria-hidden>•</span> Technical Leader <span aria-hidden>•</span> Product Designer
             </p>
             <p className="summary">I lead software teams, mentor developers, and design applications that make complex data easier to use.</p>
             <p className="location"><MapPin size={17} aria-hidden />Open to remote work and relocation.</p>

@@ -95,12 +95,10 @@ function Calibration() {
       <g>
         <circle r="117" stroke="#27b6b6" strokeWidth="18" pathLength="360" strokeDasharray="52 8 12 8 74 26" />
         <circle r="92" strokeWidth="5" pathLength="120" strokeDasharray=".3 .7" />
-        <path d="M-6 -84H6L0 -74Z" fill="white" stroke="none" />
       </g>
       <g transform="scale(1 -1)">
         <circle r="65" strokeWidth="3" pathLength="360" strokeDasharray="82 38" />
         <circle r="65" opacity=".3" />
-        <circle cx="65" r="6" fill="white" />
         <circle r="50" strokeWidth="9" stroke="#42d0ce" pathLength="360" strokeDasharray="35 10 25 110" />
       </g>
       {[-1, 1].map(side => (
