@@ -23,28 +23,29 @@ function Terrain() {
   )
 }
 
-function Trends() {
-  const shade = useId()
-  const trend = "M-10 178 L50 153 L75 163 L125 112 L150 126 L200 70 L250 101 L275 90 L300 115 L375 47 L425 72 L450 53 L475 62 L560 15"
+// Overlapping peaks give the waveform a smooth, irregular outline.
+function peak(x: number, center: number, width: number, height: number) {
+  return height * Math.exp(-(((x - center) / width) ** 2))
+}
 
+function Signal() {
   return (
-    <g strokeLinejoin="round">
-      <defs>
-        <linearGradient id={shade} x2="0" y2="1">
-          <stop stopColor="#037a79" stopOpacity=".45" />
-          <stop offset="1" stopColor="#037a79" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={`${trend} V220 H-10 Z`} fill={`url(#${shade})`} />
-      <path
-        d="M-10 133 L50 114 L100 130 L150 93 L225 145 L275 124 L325 146 L400 95 L450 114 L500 81 L560 100"
-        stroke="#0a8889" strokeWidth="2" strokeDasharray="5 5"
-      />
-      <path d={trend} stroke="currentColor" strokeWidth="3" />
-      {[[125, 112], [200, 70], [300, 115], [375, 47], [450, 53]].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="3.5" fill="white" stroke="currentColor" strokeWidth="2" />
-      ))}
-    </g>
+    <>
+      <path d="M0 110H550" stroke="#146364" opacity=".5" />
+      <g strokeWidth="3" strokeLinecap="round">
+        {Array.from({ length: 111 }, (_, i) => {
+          const x = i * 5
+          const height = Math.round(
+            9 + peak(x, 35, 28, 22) + peak(x, 110, 35, 77) + peak(x, 157, 29, 31)
+            + peak(x, 228, 22, 24) + peak(x, 320, 47, 47) + peak(x, 380, 27, 76)
+            + peak(x, 462, 23, 17) + peak(x, 528, 38, 39)
+          )
+          return <path key={x} d={`M${x} ${110 - height}v${2 * height}`} stroke={x < 195 || x > 425 ? "#075454" : "#159899"} />
+        })}
+      </g>
+      <path d="M275 10V210" stroke="#0c5556" strokeDasharray="3 4" />
+      <circle cx="275" cy="110" r="6" fill="#085c5c" stroke="white" strokeWidth="3" />
+    </>
   )
 }
 
@@ -111,7 +112,7 @@ function Calibration() {
   )
 }
 
-const illustrations = { report: Mosaic, terrain: Terrain, aircraft: Calibration, signal: Trends }
+const illustrations = { report: Mosaic, terrain: Terrain, aircraft: Calibration, signal: Signal }
 export type Illustration = keyof typeof illustrations
 
 export function ProjectArt({ kind }: { kind: Illustration }) {
