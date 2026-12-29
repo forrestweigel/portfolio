@@ -59,6 +59,7 @@ function LogoPreview({ name, image }: Logo) {
         />
       </DialogTrigger>
       <DialogContent
+        variant="viewer"
         className="logo-preview"
         aria-describedby={undefined}
         ref={panel => {

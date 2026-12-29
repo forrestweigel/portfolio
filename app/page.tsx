@@ -95,7 +95,7 @@ export default function Portfolio() {
             <Image src="/logo.svg" width={29} height={38} alt="Forrest Weigel monogram" />
           </a>
           <MobileNavigation links={navigation} />
-          <NavigationMenu aria-label="Main" className="desktop-nav hidden md:flex">
+          <NavigationMenu aria-label="Main" className="desktop-nav max-md:hidden">
             <NavigationMenuList>
               {navigation.map(([label, id]) => (
                 <NavigationMenuItem key={id}>

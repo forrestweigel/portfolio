@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useRef, type PointerEvent } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { ProjectArt, type Illustration } from "./project-art"
 
@@ -77,7 +77,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <ProjectArt kind={illustration} />
         <CardHeader>
           <p className="project-role">{role}</p>
-          <CardTitle><h3>{title}</h3></CardTitle>
+          <h3>{title}</h3>
         </CardHeader>
         <CardContent className="project-footer">
           <span className="project-number" aria-hidden>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
@@ -88,7 +88,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </DialogTrigger>
         </CardContent>
       </Card>
-      <DialogContent ref={setOrigin} className="case-study">
+      <DialogContent ref={setOrigin} variant="viewer" className="case-study">
         <div className="case-scroll" tabIndex={0} role="region" aria-label="Project details">
           <ProjectArt kind={illustration} />
           <div className="case-copy">
