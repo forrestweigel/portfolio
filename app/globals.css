@@ -192,28 +192,6 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .case-copy h3 { margin: 20px 0 4px; font-size: 18px; letter-spacing: -.02em; }
 .case-copy img { margin-top: 20px; height: auto; }
 
-@keyframes open-study {
-  from { opacity: 0; transform: translate(var(--from-x), var(--from-y)) scale(.55); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-grid > div { transition: transform .24s ease-out, box-shadow .28s ease; }
-  .project-grid > div:hover {
-    transform: perspective(1100px) translateY(-4px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
-    box-shadow: 0 14px 32px #12646424;
-  }
-  .project-footer svg { transition: translate .25s ease; }
-  .project-grid > div:hover .project-footer svg { translate: 3px -3px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .case-study[role="dialog"][data-state="open"] { animation: none; }
-  .case-study[data-state="open"] .case-scroll { animation: open-study .32s cubic-bezier(.2,.8,.2,1); }
-  .case-study[role="dialog"][data-state="closed"] { animation: fade-viewer .16s ease-out; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .case-study[role="dialog"][data-state], [data-state]:has(+ .case-study) { animation: none; }
-}
 @media (max-width: 700px) {
   .project-grid { grid-template-columns: 1fr; }
 }
@@ -246,21 +224,13 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   background: transparent;
   box-shadow: none;
   transform: none;
-  animation: none;
 }
 .logo-art {
-  --from-tile: translate(calc(var(--tile-x) - 50vw), calc(var(--tile-y) - 50vh))
-    scale(var(--tile-scale));
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: white center / contain no-repeat;
+  background: white;
 }
-.logo-art[data-status="loading"] {
-  transform: var(--from-tile);
-  background-image: var(--thumbnail);
-}
-.logo-art[data-status="loading"] img { visibility: hidden; }
 .logo-art img { object-fit: contain; border-radius: inherit; }
 :is(.logo-preview, .case-study)[role="dialog"] > button {
   position: fixed;
@@ -278,20 +248,6 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 :is(.logo-preview, .case-study) > button svg { width: 28px; height: 28px; stroke-width: 1.75; }
 :is(.logo-preview, .case-study) > button:hover { color: hsl(var(--secondary)); }
 :is(.logo-preview, .case-study)[role="dialog"] > button:focus-visible { outline: 2px solid white; }
-@keyframes expand-logo {
-  from { transform: var(--from-tile); }
-}
-@keyframes collapse-logo {
-  to { transform: var(--from-tile); }
-}
-@keyframes fade-viewer {
-  to { opacity: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .logo-preview[data-state="open"] .logo-art[data-status="ready"] { animation: expand-logo 350ms cubic-bezier(.2,.75,.25,1); }
-  .logo-preview[data-state="closed"] .logo-art[data-status="ready"] { animation: collapse-logo 220ms ease-in; }
-  .logo-preview[role="dialog"][data-state="closed"] { animation: fade-viewer 220ms ease-in; }
-}
 .contact-row, .footer-row, .footer-row p, .contact-email {
   display: flex;
   align-items: center;
@@ -352,97 +308,16 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 @media (max-width: 540px) {
   .sites { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .transition-colors { transition: none; }
-  [data-state]:has(+ .logo-preview) { animation: none; }
+
+.desktop-nav a[aria-current] {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-decoration-color: var(--logo-cyan);
+  text-underline-offset: 6px;
 }
 
-.reading-progress {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: linear-gradient(90deg, var(--logo-cyan), hsl(var(--secondary)));
-}
-.nav-marker {
-  position: absolute;
-  bottom: 10px;
-  left: 0;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--logo-cyan);
-}
-.desktop-nav a[aria-current] { color: hsl(var(--primary)); }
-@media (max-width: 767px) {
-  .nav-marker { display: none; }
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes draw {
-  from { stroke-dashoffset: var(--length); }
-  to { stroke-dashoffset: 0; }
-}
-@keyframes float-accent {
-  50% { transform: translateY(-9px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nav-marker { transition: transform .32s cubic-bezier(.22,.8,.32,1), width .25s; }
-  .bio > :not(.actions), .actions a { animation: rise .52s ease-out backwards; }
-  .bio .role { animation-delay: 75ms; }
-  .bio .summary { animation-delay: 150ms; }
-  .bio .location { animation-delay: 225ms; }
-  .bio .actions a:first-child { animation-delay: 300ms; }
-  .bio .actions a:last-child { animation-delay: 365ms; }
-  .portrait::after { animation: float-accent 3.6s ease-in-out; translate: var(--x, 0px) var(--y, 0px); }
-
-  h2.in-view, #logos.in-view { animation: rise .48s ease-out; }
-  .columns .in-view svg > * {
-    stroke-dasharray: var(--length);
-    animation: draw .8s ease-out backwards;
-  }
-  .columns article:nth-child(2) svg > * { animation-delay: 90ms; }
-  .columns article:nth-child(3) svg > * { animation-delay: 180ms; }
-  .gallery.in-view button { animation: rise .4s ease-out backwards; }
-  .gallery.in-view button:nth-child(7n+2) { animation-delay: 40ms; }
-  .gallery.in-view button:nth-child(7n+3) { animation-delay: 80ms; }
-  .gallery.in-view button:nth-child(7n+4) { animation-delay: 120ms; }
-  .gallery.in-view button:nth-child(7n+5) { animation-delay: 160ms; }
-  .gallery.in-view button:nth-child(7n+6) { animation-delay: 200ms; }
-  .gallery.in-view button:nth-child(7n) { animation-delay: 240ms; }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .site-preview img { transition: transform .48s ease-out; }
-  .sites article:is(:hover, :focus-within) img { transform: scale(1.045); }
-  .sites svg, .contact-email svg { transition: transform .25s ease; }
-  .sites article:is(:hover, :focus-within) svg,
-  .contact-email:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
-  .contact-email { position: relative; }
-  .contact-email::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 2px;
-    background: currentColor;
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform .3s ease;
-  }
-  .contact-email:is(:hover, :focus-visible)::after { transform: scaleX(1); }
-  .gallery button img { transition: transform .25s ease; }
-  .gallery button:is(:hover, :focus-visible) img { transform: scale(1.06); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-lines { animation: unfurl 1.25s cubic-bezier(.2,.7,.3,1) backwards; }
-}
-@keyframes unfurl {
-  from { clip-path: inset(0 0 0 100%); }
-  to { clip-path: inset(0); }
+/* Keep shared UI controls and portaled overlays instant, too. */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
 }
