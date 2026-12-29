@@ -309,15 +309,26 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .sites { grid-template-columns: 1fr; }
 }
 
-.desktop-nav a[aria-current] {
-  color: hsl(var(--primary));
-  text-decoration: underline;
-  text-decoration-color: var(--logo-cyan);
-  text-underline-offset: 6px;
+.nav-marker {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--logo-cyan);
+}
+.desktop-nav a[aria-current] { color: hsl(var(--primary)); }
+@media (max-width: 767px) {
+  .nav-marker { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .nav-marker { transition: transform .32s cubic-bezier(.22,.8,.32,1), width .25s; }
 }
 
 /* Keep shared UI controls and portaled overlays instant, too. */
-*, *::before, *::after {
+*:not(.nav-marker), *::before, *::after {
   animation: none !important;
   transition: none !important;
 }

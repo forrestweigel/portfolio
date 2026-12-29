@@ -110,6 +110,7 @@ export default function Portfolio() {
               ))}
             </NavigationMenuList>
           </NavigationMenu>
+          <span className="nav-marker" aria-hidden hidden />
         </div>
       </header>
       <main>

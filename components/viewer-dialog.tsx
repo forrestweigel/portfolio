@@ -18,7 +18,7 @@ export function ViewerDialog({ id, children }: { id: string; children: ReactNode
         // Restore the card position after the browser resolves the section anchor.
         const y = returnPosition.current
         returnPosition.current = null
-        requestAnimationFrame(() => window.scrollTo(0, y))
+        requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }))
       }
     }
 

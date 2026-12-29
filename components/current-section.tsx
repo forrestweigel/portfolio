@@ -7,6 +7,8 @@ export function CurrentSection() {
     const header = document.querySelector(".masthead")!
     const links = Array.from(header.querySelectorAll<HTMLAnchorElement>(".desktop-nav a"))
     const sections = links.map(link => document.getElementById(link.hash.slice(1))!)
+    const marker = header.querySelector<HTMLElement>(".nav-marker")!
+
     let previous: number | undefined
     function trackSection() {
       if (!links[0].getClientRects().length) return
@@ -22,6 +24,13 @@ export function CurrentSection() {
         if (index === current) link.setAttribute("aria-current", "location")
         else link.removeAttribute("aria-current")
       })
+      const active = links[current]
+      marker.hidden = !active
+      if (active) {
+        const rect = active.getBoundingClientRect()
+        marker.style.width = `${rect.width - 24}px`
+        marker.style.transform = `translateX(${rect.left - header.getBoundingClientRect().left + 12}px)`
+      }
     }
 
     function resize() {
