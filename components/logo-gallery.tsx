@@ -1,69 +1,53 @@
 "use client"
 
 import Image from "next/image"
-import { useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { ViewerDialog } from "./viewer-dialog"
 import { DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 
 type Logo = { name: string; image: string; featured?: boolean }
 
-// Mounted with the dialog so every opening waits for its own full-size image.
-function LogoArtwork({ name, image }: Logo) {
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
-
-  if (status === "error") {
-    return <p role="alert" className="m-auto text-white">Couldn’t load the larger logo.</p>
-  }
-
-  return (
-    <div className="logo-art" data-status={status}>
-      <Image
-        src={image}
-        alt={`${name} logo`}
-        fill
-        sizes="min(88vw, 74dvh, 640px)"
-        loading="eager"
-        fetchPriority="high"
-        onLoad={() => setStatus("ready")}
-        onError={() => setStatus("error")}
-      />
-    </div>
-  )
-}
-
 function LogoPreview({ name, image, featured }: Logo) {
-  const thumbnail = useRef<HTMLImageElement>(null)
+  const tile = useRef<HTMLButtonElement>(null)
+  const [panel, setPanel] = useState<HTMLDivElement | null>(null)
 
-  function measureOrigin(panel: HTMLDivElement | null) {
-    const img = thumbnail.current
-    if (!panel || !img) return
-    const rect = img.getBoundingClientRect()
-    panel.style.setProperty("--tile-x", `${rect.left + rect.width / 2}px`)
-    panel.style.setProperty("--tile-y", `${rect.top + rect.height / 2}px`)
-    panel.style.setProperty("--thumbnail", `url("${img.currentSrc}")`)
-    panel.style.setProperty("--tile-scale", String(img.offsetWidth / panel.offsetWidth))
-  }
+  // The button reserves the grid slot. Only its original image leaves the grid.
+  useLayoutEffect(() => {
+    const button = tile.current
+    if (!panel || !button) return
+
+    const measure = () => {
+      const origin = button.getBoundingClientRect()
+      const target = panel.getBoundingClientRect()
+      const x = origin.left - target.left + (origin.width - target.width) / 2
+      const y = origin.top - target.top + (origin.height - target.height) / 2
+      button.style.setProperty("--from-tile", `translate(${x}px, ${y}px) scale(${origin.width / target.width})`)
+    }
+
+    measure()
+    window.addEventListener("resize", measure)
+    window.addEventListener("scroll", measure)
+    return () => {
+      window.removeEventListener("resize", measure)
+      window.removeEventListener("scroll", measure)
+    }
+  }, [panel])
 
   return (
     <ViewerDialog id={`logo:${name}`}>
-      <DialogTrigger data-featured={featured} aria-label={`Enlarge ${name} logo`}>
+      <DialogTrigger ref={tile} data-featured={featured} data-expanded={panel ? "" : undefined} aria-label={`Enlarge ${name} logo`}>
         <Image
-          ref={thumbnail}
           src={image}
           alt={`${name} logo`}
           width={featured ? 340 : 166}
           height={featured ? 340 : 166}
-          sizes={`(max-width: 760px) ${featured ? 44 : 22}vw, (max-width: 1260px) 12vw, 148px`}
+          sizes={panel
+            ? "min(92vw, 100dvh - 112px)"
+            : `(max-width: 760px) ${featured ? 44 : 22}vw, (max-width: 1260px) 12vw, 148px`}
         />
       </DialogTrigger>
-      <DialogContent
-        variant="viewer"
-        className="logo-preview"
-        aria-describedby={undefined}
-        ref={measureOrigin}
-      >
+      <DialogContent ref={setPanel} variant="viewer" className="logo-preview" aria-describedby={undefined}>
         <DialogTitle className="sr-only">{name} logo</DialogTitle>
-        <LogoArtwork name={name} image={image} />
       </DialogContent>
     </ViewerDialog>
   )

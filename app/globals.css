@@ -277,34 +277,23 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .gallery button { width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; cursor: zoom-in; box-shadow: 0 0 0 1px hsl(var(--border)); }
 .gallery button:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.gallery [data-expanded] { box-shadow: none; }
+.gallery [data-expanded] img,
 .logo-preview[role="dialog"][data-state] {
-  --size: min(88vw, 74dvh, 640px, 100dvh - 104px);
+  --size: min(92vw, 100dvh - 112px);
+  position: fixed;
   inset: 0;
   margin: auto;
   width: var(--size);
   height: var(--size);
   max-width: none;
-  padding: 0;
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  transform: none;
-  animation: none;
 }
-.logo-art {
-  --from-tile: translate(calc(var(--tile-x) - 50vw), calc(var(--tile-y) - 50vh))
-    scale(var(--tile-scale));
-  position: absolute;
-  inset: 0;
+.gallery [data-expanded] img {
+  z-index: 51;
+  pointer-events: none;
   border-radius: inherit;
-  background: white center / contain no-repeat;
+  background: white;
 }
-.logo-art[data-status="loading"] {
-  transform: var(--from-tile);
-  background-image: var(--thumbnail);
-}
-.logo-art[data-status="loading"] img { visibility: hidden; }
-.logo-art img { object-fit: contain; border-radius: inherit; }
 :is(.logo-preview, .case-study)[role="dialog"] > button {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
@@ -331,8 +320,8 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   to { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .logo-preview[data-state="open"] .logo-art[data-status="ready"] { animation: expand-logo 350ms cubic-bezier(.2,.75,.25,1); }
-  .logo-preview[data-state="closed"] .logo-art[data-status="ready"] { animation: collapse-logo 220ms ease-in; }
+  .gallery [data-expanded][data-state="open"] img { animation: expand-logo 350ms cubic-bezier(.2,.75,.25,1); }
+  .gallery [data-expanded][data-state="closed"] img { animation: collapse-logo 220ms ease-in forwards; }
   .logo-preview[role="dialog"][data-state="closed"] { animation: fade-viewer 220ms ease-in; }
 }
 .contact-row, .footer-row, .footer-row p, .contact-email {
@@ -473,8 +462,8 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
     transition: transform .3s ease;
   }
   .contact-email:is(:hover, :focus-visible)::after { transform: scaleX(1); }
-  .gallery button img { transition: transform .25s ease; }
-  .gallery button:is(:hover, :focus-visible) img { transform: scale(1.06); }
+  .gallery button:not([data-expanded]) img { transition: transform .25s ease; }
+  .gallery button:not([data-expanded]):is(:hover, :focus-visible) img { transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
