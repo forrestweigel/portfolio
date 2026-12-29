@@ -10,6 +10,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
+import { Card, CardHeader } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 import { LogoGallery } from "@/components/logo-gallery"
@@ -64,25 +65,25 @@ const skills = [
 ]
 
 const sites = [
-  ["Armada Community", "A shared workspace for community members to coordinate projects and track progress.", "armada", "armada.community"],
-  ["Trinity Bend Solutions", "A company website introducing Trinity Bend’s software, AI analytics, and cloud integration services.", "TBSI", "trinitybend.com"],
+  ["Armada Community", "A community hub for tabletop gaming tools, builds, and reference guides.", "armada", "armada.community"],
+  ["Trinity Bend Solutions", "Software, AI analytics, and cloud services for a defense technology company.", "TBSI", "trinitybend.com"],
 ]
 
-const logos: { name: string; image: string }[] = [
-    { name: "Nite Train Pizza", image: "/logos/Nite Train.png" },
-    { name: "Quill Notes", image: "/logos/Quill.png" },
-    { name: "Armada Community", image: "/logos/Armada Community.png" },
-    { name: "Studio X", image: "/logos/studio-x.png" },
-    { name: "Boom Shroom", image: "/logos/Boom Shroom.png" },
-    { name: "Star Forge", image: "/logos/Star Forge.png" },
-    { name: "Pops Desk", image: "/logos/Pops Desk.png" },
-    { name: "Sea Snail", image: "/logos/Sea Snail.png" },
-    { name: "Armada Legacy", image: "/logos/Legacy.png" },
-    { name: "Martinzi", image: "/logos/martinzi.png" },
-    { name: "E's Bakery", image: "/logos/Es.png" },
-    { name: "Armada Nexus", image: "/logos/Nexus.png" },
-    { name: "Evolution Saloon", image: "/logos/EVO.png" },
-    { name: "Karma Convenience Store", image: "/logos/Karma.png" },
+const logos = [
+  { name: "Nite Train Pizza", image: "/logos/Nite Train.png", featured: true },
+  { name: "Quill Notes", image: "/logos/Quill.png" },
+  { name: "Star Forge", image: "/logos/Star Forge.png" },
+  { name: "Studio X", image: "/logos/studio-x.png" },
+  { name: "Sea Snail", image: "/logos/Sea Snail.png" },
+  { name: "E's Bakery", image: "/logos/Es.png" },
+  { name: "Armada Legacy", image: "/logos/Legacy.png" },
+  { name: "Armada Community", image: "/logos/Armada Community.png", featured: true },
+  { name: "Martinzi", image: "/logos/martinzi.png" },
+  { name: "Karma Convenience Store", image: "/logos/Karma.png" },
+  { name: "Pops Desk", image: "/logos/Pops Desk.png" },
+  { name: "Armada Nexus", image: "/logos/Nexus.png" },
+  { name: "Evolution Saloon", image: "/logos/EVO.png" },
+  { name: "Boom Shroom", image: "/logos/Boom Shroom.png" },
 ]
 
 export default function Portfolio() {
@@ -188,19 +189,24 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="creative" className="wrap">
-          <h2>Design &amp; Public Work</h2>
+          <h2>Web Design</h2>
           <div className="sites">
             {sites.map(([title, text, image, domain]) => (
-              <article key={domain}>
-                <div className="site-preview">
-                  <Image src={`/sites/${image}.png`} width={2880} height={1556} sizes="(max-width: 540px) 89vw, (max-width: 1260px) 45vw, 550px" alt={`${title} homepage`} />
-                </div>
-                <h3><a href={`https://www.${domain}/`}>{title} <ArrowUpRight size={17} aria-hidden /></a></h3>
-                <p>{text}</p>
-              </article>
+              <a key={domain} href={`https://www.${domain}/`} aria-label={`Visit ${title}`}>
+                <Card>
+                  <div className="site-preview">
+                    <Image src={`/sites/${image}.png`} width={2880} height={1556} sizes="(max-width: 760px) 77vw, (max-width: 1260px) 38vw, 473px" alt={`${title} homepage`} />
+                  </div>
+                  <CardHeader>
+                    <div className="site-domain">{domain}<ArrowUpRight size={24} aria-hidden /></div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </CardHeader>
+                </Card>
+              </a>
             ))}
           </div>
-          <h3 id="logos">Logo Design</h3>
+          <h2 id="logos">Logo Design</h2>
           <LogoGallery logos={logos} />
         </section>
       </main>

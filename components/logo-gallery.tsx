@@ -5,7 +5,7 @@ import { useRef, useState } from "react"
 import { ViewerDialog } from "./viewer-dialog"
 import { DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 
-type Logo = { name: string; image: string }
+type Logo = { name: string; image: string; featured?: boolean }
 
 // Mounted with the dialog so every opening waits for its own full-size image.
 function LogoArtwork({ name, image }: Logo) {
@@ -31,7 +31,7 @@ function LogoArtwork({ name, image }: Logo) {
   )
 }
 
-function LogoPreview({ name, image }: Logo) {
+function LogoPreview({ name, image, featured }: Logo) {
   const thumbnail = useRef<HTMLImageElement>(null)
 
   function measureOrigin(panel: HTMLDivElement | null) {
@@ -46,14 +46,16 @@ function LogoPreview({ name, image }: Logo) {
 
   return (
     <ViewerDialog id={`logo:${name}`}>
-      <DialogTrigger aria-label={`Enlarge ${name} logo`}>
+      <DialogTrigger data-featured={featured} aria-label={`Enlarge ${name} logo`}>
         <Image
           ref={thumbnail}
           src={image}
           alt={`${name} logo`}
-          width={120}
-          height={120}
-          sizes="(max-width: 700px) min(120px, calc((89vw - 30px) / 4)), min(120px, calc((89vw - 96px) / 7))"
+          width={featured ? 340 : 166}
+          height={featured ? 340 : 166}
+          sizes={featured
+            ? "(max-width: 760px) 44vw, (max-width: 1260px) 18vw, 216px"
+            : "(max-width: 760px) 22vw, (max-width: 1260px) 9vw, 103px"}
         />
       </DialogTrigger>
       <DialogContent
