@@ -153,10 +153,7 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .tint { background: color-mix(in srgb, var(--logo-light) 10%, white); }
 .columns, .pair, .sites, .gallery { display: grid; gap: 4%; grid-template-columns: repeat(3,1fr); }
 .columns svg { margin-bottom: 16px; }
-.project-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.project-heading button { flex: none; }
-#projects .project-heading { margin-bottom: 12px; }
-#projects h2 { margin: 0; }
+#projects h2 { margin-bottom: 12px; }
 .work-intro { margin-bottom: 28px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .project-grid > div { display: flex; flex-direction: column; position: relative; overflow: hidden; }
@@ -199,14 +196,6 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   from { opacity: 0; transform: translate(var(--from-x), var(--from-y)) scale(.55); }
   to { opacity: 1; transform: none; }
 }
-@keyframes trace-route { 80%, 100% { stroke-dashoffset: -1; } }
-@keyframes flip-tile { to { transform: rotateY(180deg); } }
-@keyframes draw-trend {
-  0% { stroke-dashoffset: 1; }
-  80%, 90% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes calibrate { to { rotate: 16deg; } }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-grid > div { transition: transform .24s ease-out, box-shadow .28s ease; }
@@ -221,12 +210,6 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .case-study[role="dialog"][data-state="open"] { animation: none; }
   .case-study[data-state="open"] .case-scroll { animation: open-study .32s cubic-bezier(.2,.8,.2,1); }
   .case-study[role="dialog"][data-state="closed"] { animation: fade-viewer .16s ease-out; }
-  .project-art .trace { animation: trace-route 9s ease-in-out infinite; }
-  .project-art .flip { transform-box: fill-box; transform-origin: center; animation: flip-tile .8s ease-in-out; }
-  .trend-line { animation: draw-trend 9s linear infinite; }
-  .project-art .dial { animation: calibrate 10s ease-in-out infinite alternate; }
-  .project-art .dial.inner { animation-duration: 7s; }
-  .project-art[data-running="false"] :is(.trace, .dial, .trend-line) { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
   .case-study[role="dialog"][data-state], [data-state]:has(+ .case-study) { animation: none; }

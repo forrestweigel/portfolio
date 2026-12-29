@@ -1,5 +1,4 @@
-import { useEffect, useId, useRef } from "react"
-import { useInView } from "motion/react"
+import { useId } from "react"
 
 function Terrain() {
   const contour = "M-105 10 C-114 -53 -33 -39 -29 -82 S69 -106 85 -40 S160 22 99 60 S38 45 -15 78 S-104 82 -105 10Z"
@@ -14,7 +13,6 @@ function Terrain() {
         </g>
       ))}
       <path d={route} stroke="white" strokeDasharray="5 5" strokeWidth="1.6" />
-      <path className="trace" strokeDasharray=".07 1" strokeDashoffset=".08" d={route} stroke="#42ffff" strokeWidth="3" pathLength="1" />
       {[[112,114],[217,150],[335,66],[440,108]].map(([x,y]) => (
         <g key={x} transform={`translate(${x} ${y})`}>
           <circle r="19" stroke="#87ffff" fill="#25afb055" />
@@ -23,43 +21,6 @@ function Terrain() {
       ))}
     </>
   )
-}
-
-function useRandomFlip(running: boolean) {
-  const group = useRef<SVGGElement>(null)
-  const previous = useRef(-1)
-
-  useEffect(() => {
-    if (!running || !group.current) return
-    const fields = group.current.querySelectorAll("rect")
-    if (fields.length < 2) return
-
-    let timer: number
-    let active: SVGGraphicsElement | undefined
-    function scheduleNext() {
-      active?.classList.remove("flip")
-      timer = window.setTimeout(flip, 1200)
-    }
-
-    function flip() {
-      // Draw uniformly from all indices except the last one.
-      const last = previous.current
-      const choice = Math.floor(Math.random() * (fields.length - (last < 0 ? 0 : 1)))
-      previous.current = last >= 0 && choice >= last ? choice + 1 : choice
-      active = fields[previous.current]
-      active.classList.add("flip")
-      active.addEventListener("animationend", scheduleNext, { once: true })
-    }
-
-    timer = window.setTimeout(flip, 600)
-    return () => {
-      window.clearTimeout(timer)
-      active?.removeEventListener("animationend", scheduleNext)
-      active?.classList.remove("flip")
-    }
-  }, [running])
-
-  return group
 }
 
 function Trends() {
@@ -79,12 +40,7 @@ function Trends() {
         d="M-10 133 L50 114 L100 130 L150 93 L225 145 L275 124 L325 146 L400 95 L450 114 L500 81 L560 100"
         stroke="#0a8889" strokeWidth="2" strokeDasharray="5 5"
       />
-      <path d={trend} stroke="currentColor" strokeWidth="2" opacity=".4" />
-      <g stroke="currentColor" strokeLinecap="round">
-        <path className="trend-line" d={trend} pathLength="1" strokeDasharray="1 1" strokeWidth="3" />
-        <path className="trend-line" d={trend} pathLength="1" strokeDasharray="0 1" strokeWidth="12" />
-        <path className="trend-line" d={trend} pathLength="1" strokeDasharray="0 1" strokeWidth="6" stroke="white" />
-      </g>
+      <path d={trend} stroke="currentColor" strokeWidth="3" />
       {[[125, 112], [200, 70], [300, 115], [375, 47], [450, 53]].map(([x, y]) => (
         <circle key={x} cx={x} cy={y} r="3.5" fill="white" stroke="currentColor" strokeWidth="2" />
       ))}
@@ -102,10 +58,9 @@ const rows = [
 ]
 const inks = ["#076162", "#25afb0", "#73d4cf", "#fff", "#0b8989"]
 
-function Mosaic({ running }: { running: boolean }) {
-  const group = useRandomFlip(running)
+function Mosaic() {
   return (
-    <g ref={group} transform="translate(5 20)">
+    <g transform="translate(5 20)">
       {rows.map((widths, row) => (
         <g key={row} transform={`translate(0 ${row * 36})`}>
           {widths.map((width, index) => {
@@ -136,17 +91,17 @@ function Calibration() {
       <circle r="196" opacity=".25" />
       <circle r="158" strokeWidth="10" pathLength="180" strokeDasharray=".22 .78" opacity=".55" />
       <circle r="135" opacity=".55" />
-      <g className="dial">
+      <g>
         <circle r="117" stroke="#27b6b6" strokeWidth="18" pathLength="360" strokeDasharray="52 8 12 8 74 26" />
         <circle r="92" strokeWidth="5" pathLength="120" strokeDasharray=".3 .7" />
         <path d="M-6 -84H6L0 -74Z" fill="white" stroke="none" />
       </g>
-      <g transform="scale(1 -1)"><g className="dial inner">
+      <g transform="scale(1 -1)">
         <circle r="65" strokeWidth="3" pathLength="360" strokeDasharray="82 38" />
         <circle r="65" opacity=".3" />
         <circle cx="65" r="6" fill="white" />
         <circle r="50" strokeWidth="9" stroke="#42d0ce" pathLength="360" strokeDasharray="35 10 25 110" />
-      </g></g>
+      </g>
       {[-1, 1].map(side => (
         <g key={side} transform={`scale(${side} 1)`}>
           <path d="M104 0H282M165 -8V8M219 -8V8M245 -4V4" />
@@ -159,14 +114,11 @@ function Calibration() {
 const illustrations = { report: Mosaic, terrain: Terrain, aircraft: Calibration, signal: Trends }
 export type Illustration = keyof typeof illustrations
 
-export function ProjectArt({ kind, paused }: { kind: Illustration; paused: boolean }) {
-  const svg = useRef<SVGSVGElement>(null)
-  const visible = useInView(svg)
-  const running = visible && !paused
+export function ProjectArt({ kind }: { kind: Illustration }) {
   const grid = useId()
   const Art = illustrations[kind]
   return (
-    <svg ref={svg} data-running={running} className={`project-art ${kind}`} viewBox="0 0 550 220" aria-hidden fill="none">
+    <svg className={`project-art ${kind}`} viewBox="0 0 550 220" aria-hidden fill="none">
       <defs>
         <pattern id={grid} width="25" height="25" patternUnits="userSpaceOnUse">
           <path d="M0 25V0H25" stroke="currentColor" opacity=".12" />
@@ -174,7 +126,7 @@ export function ProjectArt({ kind, paused }: { kind: Illustration; paused: boole
         </pattern>
       </defs>
       <rect width="550" height="220" fill={`url(#${grid})`} />
-      <Art running={running} />
+      <Art />
     </svg>
   )
 }

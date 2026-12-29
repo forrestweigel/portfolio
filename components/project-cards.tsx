@@ -1,8 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react"
-import { ArrowUpRight, Pause, Play } from "lucide-react"
+import { useRef, type PointerEvent } from "react"
+import { ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
@@ -60,16 +60,7 @@ function tilt({ currentTarget: card, clientX, clientY, pointerType }: PointerEve
   card.style.setProperty("--yaw", `${((clientX - rect.left) / rect.width - 0.5) * 6}deg`)
 }
 
-type ProjectCardProps = {
-  project: Project
-  index: number
-  paused: boolean
-  dialogOpen: boolean
-  onOpenChange: (open: boolean) => void
-  playback: ReactNode
-}
-
-function ProjectCard({ project, index, paused, dialogOpen, onOpenChange, playback }: ProjectCardProps) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { title, role, illustration, screenshot, challenge, approach, outcome } = project
   const card = useRef<HTMLDivElement>(null)
 
@@ -81,9 +72,9 @@ function ProjectCard({ project, index, paused, dialogOpen, onOpenChange, playbac
   }
 
   return (
-    <Dialog onOpenChange={onOpenChange}>
+    <Dialog>
       <Card ref={card} onPointerMove={tilt}>
-        <ProjectArt kind={illustration} paused={paused || dialogOpen} />
+        <ProjectArt kind={illustration} />
         <CardHeader>
           <p className="project-role">{role}</p>
           <h3>{title}</h3>
@@ -99,12 +90,9 @@ function ProjectCard({ project, index, paused, dialogOpen, onOpenChange, playbac
       </Card>
       <DialogContent ref={setOrigin} variant="viewer" className="case-study">
         <div className="case-scroll" tabIndex={0} role="region" aria-label="Project details">
-          <ProjectArt kind={illustration} paused={paused} />
+          <ProjectArt kind={illustration} />
           <div className="case-copy">
-            <div className="project-heading">
-              <DialogDescription className="project-role">{role}</DialogDescription>
-              {playback}
-            </div>
+            <DialogDescription className="project-role">{role}</DialogDescription>
             <DialogTitle>{title}</DialogTitle>
             <h3>The Challenge</h3>
             <p>{challenge}</p>
@@ -123,45 +111,9 @@ function ProjectCard({ project, index, paused, dialogOpen, onOpenChange, playbac
 }
 
 export function ProjectCards() {
-  const [paused, setPaused] = useState(false)
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [reduced, setReduced] = useState(true)
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const sync = () => setReduced(preference.matches)
-    sync()
-    preference.addEventListener("change", sync)
-    return () => preference.removeEventListener("change", sync)
-  }, [])
-
-  const label = paused ? "Play project animations" : "Pause project animations"
-  const playback = !reduced && (
-    <Button variant="ghost" size="icon" aria-label={label} title={label} onClick={() => setPaused(value => !value)}>
-      {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
-    </Button>
-  )
-
   return (
-    <>
-      <div className="project-heading">
-        <h2>Application Projects</h2>
-        {playback}
-      </div>
-      <p className="work-intro">Explore the design and engineering decisions behind four private applications. All visuals are illustrative.</p>
-      <div className="project-grid">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            index={index}
-            paused={paused || reduced}
-            dialogOpen={dialogOpen}
-            onOpenChange={setDialogOpen}
-            playback={playback}
-          />
-        ))}
-      </div>
-    </>
+    <div className="project-grid">
+      {projects.map((project, index) => <ProjectCard key={project.title} project={project} index={index} />)}
+    </div>
   )
 }
