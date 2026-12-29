@@ -133,7 +133,7 @@ h1 span { display: block; }
 h1 span::after { content: ""; display: inline-block; width: .145em; height: .145em; margin-left: .07em; border-radius: 50%; background: var(--logo-cyan); }
 section { padding-block: clamp(48px, 5vw, 76px); }
 h1,h2,h3 { font-weight: 700; color: hsl(var(--foreground)); line-height: 1.14; letter-spacing: -.04em; }
-h1 { font-size: clamp(90px, 11.4vw, 152px); line-height: .84; letter-spacing: -.065em; margin-left: -.055em; }
+h1 { font-size: clamp(90px, 11.4vw, 152px); line-height: .9; letter-spacing: -.015em; margin-left: -.055em; }
 h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .columns h3, #experience h3, .sites h3 { font-size: 21px; letter-spacing: -.025em; margin-bottom: 9px; }
 .intro { display: grid; grid-template-columns: 53% 42%; align-items: center; gap: 5%; padding-block: clamp(60px, 5vw, 84px); }
@@ -349,7 +349,7 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .portrait { width: 126px; margin: 0 auto 46px; }
   .portrait img { border-radius: 50%; aspect-ratio: 1; box-shadow: 5px 5px var(--logo-light); }
   .portrait::after { border-width: 2px; }
-  h1 { font-size: clamp(66px, 21vw, 100px); line-height: .86; }
+  h1 { font-size: clamp(66px, 21vw, 100px); }
   .role { margin: 20px 0 18px; }
   .bio { max-width: 540px; margin-inline: auto; }
 }
