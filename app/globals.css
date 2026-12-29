@@ -292,7 +292,6 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   z-index: 51;
   pointer-events: none;
   border-radius: inherit;
-  background: white;
 }
 :is(.logo-preview, .case-study)[role="dialog"] > button {
   position: fixed;
