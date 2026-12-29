@@ -63,21 +63,21 @@ function useRandomFlip(running: boolean) {
 }
 
 function Signal() {
+  const barCount = 111
   return (
     <>
       <path d="M0 110H550" stroke="#146364" opacity=".5" />
       <g className="wave-bars" strokeWidth="3" strokeLinecap="round">
-        {Array.from({ length: 111 }, (_, i) => {
-          // Offset each bar within a 42-bar wavelength while keeping its x position fixed.
-          const phase = (i % 42) / 42
-          const height = 18 + 76 * (.6 + .4 * Math.cos(i * 2.1))
+        {Array.from({ length: barCount }, (_, i) => {
+          const envelope = .24 + .76 * Math.sin(i * Math.PI / 42) ** 2
+          const height = envelope * (48 + 23 * Math.cos(i * 2.1))
           return (
             <path
               key={i}
               d={`M${i * 5} ${110 - height}v${2 * height}`}
-              stroke={i % 83 < 40 ? "#075454" : "#159899"}
-              transform={`scale(1 ${(.18 + .82 * Math.sin(phase * Math.PI) ** 2).toFixed(3)})`}
-              style={{ animationDelay: `${Math.round((phase - 1) * 9000)}ms` }}
+              stroke="currentColor"
+              color={i % 83 < 40 ? "#075454" : "#159899"}
+              style={{ animationDelay: `${Math.round((i / barCount - 1) * 9000)}ms` }}
             />
           )
         })}

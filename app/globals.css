@@ -203,8 +203,8 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 @keyframes flip-tile { to { transform: rotateY(180deg); } }
 .wave-bars path { transform-origin: center; transform-box: fill-box; }
 @keyframes signal-wave {
-  0%, 100% { transform: scaleY(.18); }
-  50% { transform: scaleY(1); }
+  0%, 20%, 100% { transform: scaleY(1); stroke: currentColor; }
+  10% { transform: scaleY(1.35); stroke: #25afb0; }
 }
 @keyframes calibrate { to { rotate: 16deg; } }
 
