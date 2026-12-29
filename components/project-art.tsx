@@ -25,13 +25,13 @@ function Terrain() {
   )
 }
 
-function useRandomFlip(running: boolean, initialDelay: number) {
+function useRandomFlip(running: boolean) {
   const group = useRef<SVGGElement>(null)
   const previous = useRef(-1)
 
   useEffect(() => {
     if (!running || !group.current) return
-    const fields = group.current.querySelectorAll<SVGGraphicsElement>("rect, path")
+    const fields = group.current.querySelectorAll("rect")
     if (fields.length < 2) return
 
     let timer: number
@@ -51,27 +51,35 @@ function useRandomFlip(running: boolean, initialDelay: number) {
       active.addEventListener("animationend", scheduleNext, { once: true })
     }
 
-    timer = window.setTimeout(flip, initialDelay)
+    timer = window.setTimeout(flip, 600)
     return () => {
       window.clearTimeout(timer)
       active?.removeEventListener("animationend", scheduleNext)
       active?.classList.remove("flip")
     }
-  }, [running, initialDelay])
+  }, [running])
 
   return group
 }
 
-function Signal({ running }: { running: boolean }) {
-  const group = useRandomFlip(running, 1600)
+function Signal() {
   return (
     <>
       <path d="M0 110H550" stroke="#146364" opacity=".5" />
-      <g ref={group}>
+      <g className="wave-bars" strokeWidth="3" strokeLinecap="round">
         {Array.from({ length: 111 }, (_, i) => {
-          const peak = Math.sin(i * .076) ** 6
-          const height = 5 + (12 + 77 * peak) * (.6 + .4 * Math.cos(i * 2.1))
-          return <path key={i} d={`M${i * 5} ${110 - height}v${2 * height}`} stroke={i % 83 < 40 ? "#075454" : "#159899"} strokeWidth="3" strokeLinecap="round" />
+          // Offset each bar within a 42-bar wavelength while keeping its x position fixed.
+          const phase = (i % 42) / 42
+          const height = 18 + 76 * (.6 + .4 * Math.cos(i * 2.1))
+          return (
+            <path
+              key={i}
+              d={`M${i * 5} ${110 - height}v${2 * height}`}
+              stroke={i % 83 < 40 ? "#075454" : "#159899"}
+              transform={`scale(1 ${(.18 + .82 * Math.sin(phase * Math.PI) ** 2).toFixed(3)})`}
+              style={{ animationDelay: `${Math.round((phase - 1) * 5880)}ms` }}
+            />
+          )
         })}
       </g>
       <path d="M275 10V210" stroke="#0c5556" strokeDasharray="3 4" />
@@ -91,7 +99,7 @@ const rows = [
 const inks = ["#076162", "#25afb0", "#73d4cf", "#fff", "#0b8989"]
 
 function Mosaic({ running }: { running: boolean }) {
-  const group = useRandomFlip(running, 600)
+  const group = useRandomFlip(running)
   return (
     <g ref={group} transform="translate(5 20)">
       {rows.map((widths, row) => (
