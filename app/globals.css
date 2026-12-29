@@ -285,7 +285,10 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .bio { max-width: 540px; margin-inline: auto; }
 }
 @media (orientation: portrait) {
-  h1, .role { text-align: center; margin-inline: 0; }
+  .bio { text-align: center; }
+  h1 { margin-inline: 0; }
+  .summary { margin-inline: auto; text-wrap: balance; }
+  .location, .actions { justify-content: center; }
 }
 @media (max-width: 700px) {
   html { scroll-padding-top: 65px; }
