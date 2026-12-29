@@ -63,26 +63,36 @@ function useRandomFlip(running: boolean) {
 }
 
 function Signal() {
+  const bars = useRef<SVGGElement>(null)
   const barCount = 111
   // Each bar pulses for 840 ms (12% of 7s), leaving 2s still after the last bar.
   const staggerMs = (5000 - 840) / (barCount - 1)
+  function choosePeak() {
+    const group = bars.current
+    if (!group) return
+
+    // Keep consecutive peaks visibly different within the 2.5–4.5x range.
+    const previous = Number(group.style.getPropertyValue("--wave-peak"))
+    const peak = previous ? 2.5 + (previous - 2.5 + .5 + Math.random()) % 2 : 2.5 + Math.random() * 2
+    group.style.setProperty("--wave-peak", String(peak))
+  }
+
+  useEffect(choosePeak, [])
+
   return (
     <>
       <path d="M0 110H550" stroke="#146364" opacity=".5" />
-      <g className="wave-bars" strokeWidth="3" strokeLinecap="round">
-        {Array.from({ length: barCount }, (_, i) => {
-          const envelope = .24 + .76 * Math.sin(i * Math.PI / 42) ** 2
-          const height = envelope * (48 + 23 * Math.cos(i * 2.1))
-          return (
-            <path
-              key={i}
-              d={`M${i * 5} ${110 - height}v${2 * height}`}
-              stroke="currentColor"
-              color={i % 83 < 40 ? "#075454" : "#159899"}
-              style={{ animationDelay: `${Math.round(i * staggerMs)}ms` }}
-            />
-          )
-        })}
+      <g ref={bars} className="wave-bars" strokeWidth="3" strokeLinecap="round">
+        {Array.from({ length: barCount }, (_, i) => (
+          <path
+            key={i}
+            d={`M${i * 5} 90v40`}
+            stroke="currentColor"
+            color={i % 83 < 40 ? "#075454" : "#159899"}
+            style={{ animationDelay: `${Math.round(i * staggerMs)}ms` }}
+            onAnimationIteration={i === 0 ? choosePeak : undefined}
+          />
+        ))}
       </g>
       <path d="M275 10V210" stroke="#0c5556" strokeDasharray="3 4" />
       <circle cx="275" cy="110" r="6" fill="#085c5c" stroke="white" strokeWidth="3" />
