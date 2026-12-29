@@ -1,4 +1,3 @@
-import { ArrowRight, Check, ChevronDown } from "lucide-react"
 import { useId } from "react"
 
 function Terrain() {
@@ -42,75 +41,56 @@ function Signal() {
   )
 }
 
+// Separate input rows converge into three ordered bands.
 function Report() {
   return (
-    <g stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-      <rect x="62" y="30" width="177" height="160" rx="10" fill="#087475" />
-      <rect x="56" y="24" width="177" height="160" rx="10" fill="#f6ffff" />
-      <path d="M57 51H232" />
-      {[71,81,91].map(x => <circle key={x} cx={x} cy="38" r="3" stroke="none" fill="#149898" />)}
-      {[66,104].map((y,i) => (
-        <g key={y} transform={`translate(73 ${y})`}>
-          <rect width="143" height="26" rx="4" fill="#d9f6f5" stroke="#4eb2b3" />
-          <path className="entry" pathLength="1" d={i ? "M11 13H82" : "M11 13H115"} strokeWidth="5" />
-          {i === 1 && <ChevronDown x="118" y="4" size={18} />}
-        </g>
-      ))}
-      <rect x="73" y="147" width="18" height="18" rx="3" fill="#087475" />
-      <Check x="74" y="148" size={16} color="white" strokeWidth={3} />
-      <path d="M101 156H133" strokeWidth="4" />
-      <rect x="161" y="145" width="55" height="22" rx="6" fill="#25afb0" stroke="none" />
-      <ArrowRight className="report-arrow" x="258" y="82" size={54} strokeWidth={1.6} />
-      <g transform="translate(348 24)">
-        <rect x="-9" y="9" width="131" height="160" rx="6" fill="#199899" />
-        <g className="report-sheet">
-          <path d="M0 0H100L133 33V160H0Z" fill="white" />
-          <path d="M100 0V33H133Z" fill="#65d1cf" />
-          <path d="M18 28H69" strokeWidth="7" />
-          <path d="M18 55H114M18 69H114M18 83H83M18 110H114M18 124H114M18 138H65" stroke="#339999" strokeWidth="4" />
-          <circle cx="123" cy="142" r="23" fill="#075757" />
-          <Check x="108" y="127" size={30} color="white" strokeWidth={3} />
-        </g>
-      </g>
-    </g>
-  )
-}
-
-function Aircraft() {
-  return (
-    <g transform="translate(275 110)" stroke="#92efeb" strokeLinejoin="round">
-      <path d="M-260 0H260M0 -110V110M-225 -33V33M225 -33V33" strokeDasharray="4 6" opacity=".55" />
-      <circle r="98" strokeDasharray="2 7" fill="none" opacity=".6" />
-      <g className="airframe" strokeWidth="1.4">
-        <path d="M-6 9L-3 85H3L6 9Z" fill="#78cbca" />
-        {[-1,1].map(side => (
-          <g key={side} transform={`scale(${side} 1)`}>
-            <path d="M0 72L52 58 49 74 0 94Z" fill="#a6e6e4" />
-            <path d="M0 87L49 69" stroke="#0c6265" />
-            <rect x="81" y="-70" width="7" height="122" rx="3" fill="#198182" />
-            <path d="M0 -32L131 -32 209 -21 219 -30 218 -6 140 5 0 7Z" fill="#d7faf7" />
-            <path d="M12 -5L140 -7 215 -15 218 -6 140 5 12 7Z" fill="#46b5b4" />
-            <path d="M131 -32L133 5M36 -32V6M202 -22L203 -5" stroke="#138486" />
-            {[-67,49].map(y => (
-              <g key={y} transform={`translate(84 ${y})`}>
-                <circle r="35" strokeDasharray="3 4" fill="#07767855" />
-                <g className="rotor">
-                  <path d="M-31 -12Q-26 -18 0 0Q29 7 31 12Q26 18 0 0Q-29 -7 -31 -12Z" fill="white" />
-                  <circle r="5" fill="#075556" />
-                </g>
-              </g>
-            ))}
+    <g strokeLinecap="round">
+      {Array.from({ length: 15 }, (_, i) => {
+        const y = 12 + i * 14
+        const band = Math.floor(i / 5)
+        const end = 75 + band * 27 + (i % 5) * 4
+        const start = 105 + (i * 37) % 86
+        const color = ["#149999", "#075354", "#118384"][band]
+        const path = `M${start} ${y} C265 ${y} 297 ${end} 420 ${end} H560`
+        return (
+          <g key={i} stroke={color}>
+            <path d={`M-30 ${y} H${start - 14}`} strokeWidth="6" strokeDasharray="24 10 6 10 40 10" strokeDashoffset={i * 17} />
+            <circle cx={start} cy={y} r="3.5" fill={color} />
+            <path d={path} strokeWidth="1.8" />
+            <path className="data-flow" d={path} pathLength="1" stroke="white" strokeWidth="3" style={{ animationDelay: `${(i * 73) % 480}ms` }} />
           </g>
-        ))}
-        <path d="M0 -78C-22 -76 -19 -4 -7 24L0 33 7 24C19 -4 22 -76 0 -78Z" fill="#efffff" />
-        <path d="M-11 -48Q0 -76 11 -48L9 -36H-9Z" fill="#187475" />
-        <path d="M-10 -25H10M-9 6H9" stroke="#148384" />
-      </g>
+        )
+      })}
     </g>
   )
 }
 
-const illustrations = { report: Report, terrain: Terrain, aircraft: Aircraft, signal: Signal }
+// Streamlines bend around the negative space of a wing section.
+function Airflow() {
+  return (
+    <>
+      {Array.from({ length: 28 }, (_, i) => {
+        const y = 2 + i * 8
+        const upper = i < 14
+        const bend = upper ? (i + 1) * -5 : (28 - i) * 2
+        const path = `M-10 ${y} C82 ${y} 112 ${y + bend} 213 ${y + bend} S388 ${y + 14} 560 ${y - 8}`
+        return (
+          <g key={i}>
+            <path d={path} stroke={upper ? "#5ededd" : "#2fb7b9"} strokeWidth={i % 4 ? 1 : 1.8} opacity=".8" />
+            {i % 3 === 1 && (
+              <path className="slipstream" d={path} pathLength="1" stroke="white" strokeWidth="2.5" strokeLinecap="round" style={{ animationDelay: `${(i * 113) % 650}ms` }} />
+            )}
+          </g>
+        )
+      })}
+      <path d="M-10 110C114 110 118 58 219 58S393 151 560 106" stroke="white" strokeDasharray="5 6" strokeWidth="1.5" />
+      <circle className="pulse" cx="219" cy="58" r="15" fill="#54bebe55" stroke="#9affff" />
+      <circle cx="219" cy="58" r="5" fill="white" />
+    </>
+  )
+}
+
+const illustrations = { report: Report, terrain: Terrain, aircraft: Airflow, signal: Signal }
 export type Illustration = keyof typeof illustrations
 
 export function ProjectArt({ kind }: { kind: Illustration }) {
