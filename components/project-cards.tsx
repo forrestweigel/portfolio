@@ -82,14 +82,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <CardContent className="project-footer">
           <span className="project-number" aria-hidden>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
           <DialogTrigger asChild>
-            <Button variant="link" aria-label={`View case study for ${title}`}>
-              View case study <ArrowUpRight aria-hidden />
+            <Button variant="link" aria-label={`View project details for ${title}`}>
+              View project details <ArrowUpRight aria-hidden />
             </Button>
           </DialogTrigger>
         </CardContent>
       </Card>
       <DialogContent ref={setOrigin} className="case-study">
-        <div className="case-scroll" tabIndex={0} role="region" aria-label="Case study details">
+        <div className="case-scroll" tabIndex={0} role="region" aria-label="Project details">
           <ProjectArt kind={illustration} />
           <div className="case-copy">
             <DialogDescription className="project-role">{role}</DialogDescription>
