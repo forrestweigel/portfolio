@@ -65,19 +65,24 @@ function useRandomFlip(running: boolean) {
 function Signal() {
   const bars = useRef<SVGGElement>(null)
   const barCount = 111
-  // Each bar pulses for 840 ms (12% of 7s), leaving 2s still after the last bar.
-  const staggerMs = (5000 - 840) / (barCount - 1)
-  function choosePeak() {
-    const group = bars.current
-    if (!group) return
+  // Four waves share a cycle. Refresh each peak just as its wave enters from the left.
+  const staggerMs = 1400 / 37
+  const triggers = [0, 37, 74, 110]
 
-    // Keep consecutive peaks visibly different within the 2.5–4.5x range.
-    const previous = Number(group.style.getPropertyValue("--wave-peak"))
-    const peak = previous ? 2.5 + (previous - 2.5 + .5 + Math.random()) % 2 : 2.5 + Math.random() * 2
-    group.style.setProperty("--wave-peak", String(peak))
+  function choosePeak(index: number) {
+    const style = bars.current?.style
+    if (!style) return
+
+    const previous = Number(style.getPropertyValue(`--peak-${(index + 3) % 4}`))
+    let peak = 2.5 + Math.random() * 2
+    if (Math.abs(peak - previous) < .5) peak += peak < 3.5 ? 1 : -1
+    style.setProperty(`--peak-${index}`, String(peak))
   }
 
-  useEffect(choosePeak, [])
+  useEffect(() => {
+    // The negative delays start with waves already crossing the chart.
+    for (const index of [1, 2, 3, 0]) choosePeak(index)
+  }, [])
 
   return (
     <>
@@ -89,8 +94,8 @@ function Signal() {
             d={`M${i * 5} 90v40`}
             stroke="currentColor"
             color={i % 83 < 40 ? "#075454" : "#159899"}
-            style={{ animationDelay: `${Math.round(i * staggerMs)}ms` }}
-            onAnimationIteration={i === 0 ? choosePeak : undefined}
+            style={{ animationDelay: `${Math.round(i * staggerMs) - 5600}ms` }}
+            onAnimationIteration={triggers.includes(i) ? () => choosePeak(triggers.indexOf(i)) : undefined}
           />
         ))}
       </g>
