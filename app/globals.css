@@ -159,6 +159,25 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .project-grid > div:has(:focus-visible) { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; }
 .project-art { display: block; width: 100%; aspect-ratio: 5/2; color: #065050; background: linear-gradient(120deg,#e2f9f7,#8ae3df); }
 .terrain, .aircraft { color: #afffff; background: linear-gradient(120deg,#062728,#075758); }
+.report g rect, .bars path, .aircraft .ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes trace-route {
+  75%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes turn-ring {
+  to { transform: rotate(1turn); }
+}
+@keyframes flip-bar {
+  0% { transform: perspective(500px) rotateX(0deg); }
+  10%, 100% { transform: perspective(500px) rotateX(180deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .terrain[data-visible="true"] .route-trace { animation: trace-route 6s linear infinite; }
+  .aircraft[data-visible="true"] .ring { animation: turn-ring linear infinite; }
+  .signal[data-visible="true"] .bars path { animation: flip-bar 7s ease-in-out infinite; }
+}
 .report { background: linear-gradient(135deg,#a0e9e6,#eefbfa); }
 #projects h3, .case-copy h2 { font-size: clamp(23px, 2.1vw, 30px); text-wrap: balance; line-height: 1.1; font-weight: 700; }
 .project-role { color: hsl(var(--primary)); font-size: clamp(12px, 1.15vw, 14px); font-weight: 550; text-wrap: balance; }

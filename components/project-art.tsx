@@ -1,4 +1,5 @@
-import { useId } from "react"
+import { useEffect, useId, useRef } from "react"
+import { useInView } from "motion/react"
 
 function Terrain() {
   const contour = "M-105 10 C-114 -53 -33 -39 -29 -82 S69 -106 85 -40 S160 22 99 60 S38 45 -15 78 S-104 82 -105 10Z"
@@ -13,6 +14,10 @@ function Terrain() {
         </g>
       ))}
       <path d={route} stroke="white" strokeDasharray="5 5" strokeWidth="1.6" />
+      <path className="route-trace" d={route} pathLength="100" stroke="#87ffff" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="14 100" strokeDashoffset="14" />
+      <g fill="white" stroke="#6ff" strokeWidth="4" strokeOpacity=".25">
+        {[0, 1, 2, 3].map(i => <circle className="map-dot" key={i} r="2.5" opacity="0" />)}
+      </g>
       {[[112,114],[217,150],[335,66],[440,108]].map(([x,y]) => (
         <g key={x} transform={`translate(${x} ${y})`}>
           <circle r="19" stroke="#87ffff" fill="#25afb055" />
@@ -32,7 +37,7 @@ function Signal() {
   return (
     <>
       <path d="M0 110H550" stroke="#146364" opacity=".5" />
-      <g strokeWidth="3" strokeLinecap="round">
+      <g className="bars" strokeWidth="3" strokeLinecap="round">
         {Array.from({ length: 111 }, (_, i) => {
           const x = i * 5
           const height = Math.round(
@@ -40,7 +45,7 @@ function Signal() {
             + peak(x, 228, 22, 24) + peak(x, 320, 47, 47) + peak(x, 380, 27, 76)
             + peak(x, 462, 23, 17) + peak(x, 528, 38, 39)
           )
-          return <path key={x} d={`M${x} ${110 - height}v${2 * height}`} stroke={x < 195 || x > 425 ? "#075454" : "#159899"} />
+          return <path key={x} style={{ animationDelay: `${i * 24}ms` }} d={`M${x} ${110 - height}v${2 * height}`} stroke={x < 195 || x > 425 ? "#075454" : "#159899"} />
         })}
       </g>
       <path d="M275 10V210" stroke="#0c5556" strokeDasharray="3 4" />
@@ -90,16 +95,16 @@ function Calibration() {
   return (
     <g transform="translate(275 110)" stroke="currentColor">
       <circle r="196" opacity=".25" />
-      <circle r="158" strokeWidth="10" pathLength="180" strokeDasharray=".22 .78" opacity=".55" />
+      <circle className="ring" style={{ animationDuration: "110s" }} r="158" strokeWidth="10" pathLength="180" strokeDasharray=".22 .78" opacity=".55" />
       <circle r="135" opacity=".55" />
       <g>
-        <circle r="117" stroke="#27b6b6" strokeWidth="18" pathLength="360" strokeDasharray="52 8 12 8 74 26" />
-        <circle r="92" strokeWidth="5" pathLength="120" strokeDasharray=".3 .7" />
+        <circle className="ring" style={{ animationDuration: "68s" }} r="117" stroke="#27b6b6" strokeWidth="18" pathLength="360" strokeDasharray="52 8 12 8 74 26" />
+        <circle className="ring" style={{ animationDuration: "84s" }} r="92" strokeWidth="5" pathLength="120" strokeDasharray=".3 .7" />
       </g>
       <g transform="scale(1 -1)">
-        <circle r="65" strokeWidth="3" pathLength="360" strokeDasharray="82 38" />
+        <circle className="ring" style={{ animationDuration: "50s" }} r="65" strokeWidth="3" pathLength="360" strokeDasharray="82 38" />
         <circle r="65" opacity=".3" />
-        <circle r="50" strokeWidth="9" stroke="#42d0ce" pathLength="360" strokeDasharray="35 10 25 110" />
+        <circle className="ring" style={{ animationDuration: "34s" }} r="50" strokeWidth="9" stroke="#42d0ce" pathLength="360" strokeDasharray="35 10 25 110" />
       </g>
       {[-1, 1].map(side => (
         <g key={side} transform={`scale(${side} 1)`}>
@@ -116,8 +121,56 @@ export type Illustration = keyof typeof illustrations
 export function ProjectArt({ kind }: { kind: Illustration }) {
   const grid = useId()
   const Art = illustrations[kind]
+  const ref = useRef<SVGSVGElement>(null)
+  const visible = useInView(ref)
+  const lastField = useRef(-1)
+
+  useEffect(() => {
+    const svg = ref.current
+    if (!svg || !visible || (kind !== "report" && kind !== "terrain")) return
+
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)")
+    const fields = svg.querySelectorAll("g rect")
+    const dots = svg.querySelectorAll(".map-dot")
+    let nextDot = 0
+    let timer: number
+
+    function tick() {
+      if (kind === "report") {
+        // Sample the remaining fields without retrying the previous one.
+        const last = lastField.current
+        const index = Math.floor(Math.random() * (fields.length - (last < 0 ? 0 : 1)))
+        const next = last >= 0 && index >= last ? index + 1 : index
+        lastField.current = next
+        fields[next].animate(
+          { transform: ["perspective(300px) rotateY(0deg)", "perspective(300px) rotateY(180deg)"] },
+          { duration: 600, easing: "ease-in-out" }
+        )
+      } else {
+        const dot = dots[nextDot++ % dots.length]
+        dot.setAttribute("cx", String(10 + Math.random() * 530))
+        dot.setAttribute("cy", String(10 + Math.random() * 200))
+        dot.animate({ opacity: [0, 1, 0.35, 0.8, 0] }, 1200)
+      }
+      timer = window.setTimeout(tick, kind === "report" ? 1050 + Math.random() * 1650 : 340 + Math.random() * 550)
+    }
+
+    function syncMotion() {
+      window.clearTimeout(timer)
+      if (motion.matches) timer = window.setTimeout(tick, 300 + Math.random() * 700)
+      else svg?.querySelectorAll("g rect, .map-dot").forEach(el => el.getAnimations().forEach(a => a.cancel()))
+    }
+
+    syncMotion()
+    motion.addEventListener("change", syncMotion)
+    return () => {
+      window.clearTimeout(timer)
+      motion.removeEventListener("change", syncMotion)
+    }
+  }, [visible, kind])
+
   return (
-    <svg className={`project-art ${kind}`} viewBox="0 0 550 220" aria-hidden fill="none">
+    <svg ref={ref} data-visible={visible} className={`project-art ${kind}`} viewBox="0 0 550 220" aria-hidden fill="none">
       <defs>
         <pattern id={grid} width="25" height="25" patternUnits="userSpaceOnUse">
           <path d="M0 25V0H25" stroke="currentColor" opacity=".12" />
