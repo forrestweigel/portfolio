@@ -33,11 +33,10 @@ const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     variant?: "default" | "viewer"
-    overlayClassName?: string
   }
->(({ className, children, overlayClassName, variant = "default", ...props }, ref) => (
+>(({ className, children, variant = "default", ...props }, ref) => (
   <DialogPortal>
-    <DialogOverlay className={overlayClassName} />
+    <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(

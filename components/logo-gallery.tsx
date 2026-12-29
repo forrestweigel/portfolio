@@ -1,21 +1,22 @@
 "use client"
 
 import Image from "next/image"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ViewerDialog } from "./viewer-dialog"
 import { DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 
 type Logo = { name: string; image: string }
 
+// Mounted with the dialog so every opening waits for its own full-size image.
 function LogoArtwork({ name, image }: Logo) {
-  const [failed, setFailed] = useState(false)
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
 
-  if (failed) {
+  if (status === "error") {
     return <p role="alert" className="m-auto text-white">Couldn’t load the larger logo.</p>
   }
 
   return (
-    <div className="logo-art">
+    <div className="logo-art" data-status={status}>
       <Image
         src={image}
         alt={`${name} logo`}
@@ -23,17 +24,31 @@ function LogoArtwork({ name, image }: Logo) {
         sizes="min(88vw, 74dvh, 640px)"
         loading="eager"
         fetchPriority="high"
-        onError={() => setFailed(true)}
+        onLoad={() => setStatus("ready")}
+        onError={() => setStatus("error")}
       />
     </div>
   )
 }
 
 function LogoPreview({ name, image }: Logo) {
+  const thumbnail = useRef<HTMLImageElement>(null)
+
+  function measureOrigin(panel: HTMLDivElement | null) {
+    const img = thumbnail.current
+    if (!panel || !img) return
+    const rect = img.getBoundingClientRect()
+    panel.style.setProperty("--tile-x", `${rect.left + rect.width / 2}px`)
+    panel.style.setProperty("--tile-y", `${rect.top + rect.height / 2}px`)
+    panel.style.setProperty("--thumbnail", `url("${img.currentSrc}")`)
+    panel.style.setProperty("--tile-scale", String(img.offsetWidth / panel.offsetWidth))
+  }
+
   return (
     <ViewerDialog id={`logo:${name}`}>
       <DialogTrigger aria-label={`Enlarge ${name} logo`}>
         <Image
+          ref={thumbnail}
           src={image}
           alt={`${name} logo`}
           width={120}
@@ -44,8 +59,8 @@ function LogoPreview({ name, image }: Logo) {
       <DialogContent
         variant="viewer"
         className="logo-preview"
-        overlayClassName="!animate-none"
         aria-describedby={undefined}
+        ref={measureOrigin}
       >
         <DialogTitle className="sr-only">{name} logo</DialogTitle>
         <LogoArtwork name={name} image={image} />

@@ -249,11 +249,18 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   animation: none;
 }
 .logo-art {
+  --from-tile: translate(calc(var(--tile-x) - 50vw), calc(var(--tile-y) - 50vh))
+    scale(var(--tile-scale));
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: white;
+  background: white center / contain no-repeat;
 }
+.logo-art[data-status="loading"] {
+  transform: var(--from-tile);
+  background-image: var(--thumbnail);
+}
+.logo-art[data-status="loading"] img { visibility: hidden; }
 .logo-art img { object-fit: contain; border-radius: inherit; }
 :is(.logo-preview, .case-study)[role="dialog"] > button {
   position: fixed;
@@ -271,8 +278,19 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 :is(.logo-preview, .case-study) > button svg { width: 28px; height: 28px; stroke-width: 1.75; }
 :is(.logo-preview, .case-study) > button:hover { color: hsl(var(--secondary)); }
 :is(.logo-preview, .case-study)[role="dialog"] > button:focus-visible { outline: 2px solid white; }
+@keyframes expand-logo {
+  from { transform: var(--from-tile); }
+}
+@keyframes collapse-logo {
+  to { transform: var(--from-tile); }
+}
 @keyframes fade-viewer {
   to { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-preview[data-state="open"] .logo-art[data-status="ready"] { animation: expand-logo 350ms cubic-bezier(.2,.75,.25,1); }
+  .logo-preview[data-state="closed"] .logo-art[data-status="ready"] { animation: collapse-logo 220ms ease-in; }
+  .logo-preview[role="dialog"][data-state="closed"] { animation: fade-viewer 220ms ease-in; }
 }
 .contact-row, .footer-row, .footer-row p, .contact-email {
   display: flex;
@@ -339,6 +357,7 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .transition-colors { transition: none; }
+  [data-state]:has(+ .logo-preview) { animation: none; }
 }
 
 .reading-progress {
@@ -408,6 +427,8 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
     transition: transform .3s ease;
   }
   .contact-email:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  .gallery button img { transition: transform .25s ease; }
+  .gallery button:is(:hover, :focus-visible) img { transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
