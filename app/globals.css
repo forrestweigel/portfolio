@@ -130,7 +130,6 @@ main { overflow: clip; }
   mask-image: linear-gradient(90deg, transparent min(23%, 250px), #000 min(39%, 410px));
 }
 h1 span { display: block; }
-h1 span::after { content: ""; display: inline-block; width: .145em; height: .145em; margin-left: .07em; border-radius: 50%; background: var(--logo-cyan); }
 section { padding-block: clamp(48px, 5vw, 76px); }
 h1,h2,h3 { font-weight: 700; color: hsl(var(--foreground)); line-height: 1.14; letter-spacing: -.04em; }
 h1 { font-size: clamp(90px, 11.4vw, 152px); line-height: .9; letter-spacing: -.015em; margin-left: -.055em; }
