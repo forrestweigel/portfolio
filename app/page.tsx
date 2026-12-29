@@ -75,15 +75,15 @@ const logos = [
   { name: "Star Forge", image: "/logos/Star Forge.png" },
   { name: "Studio X", image: "/logos/studio-x.png" },
   { name: "Sea Snail", image: "/logos/Sea Snail.png" },
+  { name: "Armada Community", image: "/logos/Armada Community.png" },
   { name: "E's Bakery", image: "/logos/Es.png" },
-  { name: "Armada Legacy", image: "/logos/Legacy.png" },
-  { name: "Armada Community", image: "/logos/Armada Community.png", featured: true },
-  { name: "Martinzi", image: "/logos/martinzi.png" },
-  { name: "Karma Convenience Store", image: "/logos/Karma.png" },
-  { name: "Pops Desk", image: "/logos/Pops Desk.png" },
-  { name: "Armada Nexus", image: "/logos/Nexus.png" },
   { name: "Evolution Saloon", image: "/logos/EVO.png" },
+  { name: "Martinzi", image: "/logos/martinzi.png" },
   { name: "Boom Shroom", image: "/logos/Boom Shroom.png" },
+  { name: "Armada Nexus", image: "/logos/Nexus.png" },
+  { name: "Pops Desk", image: "/logos/Pops Desk.png" },
+  { name: "Karma Convenience Store", image: "/logos/Karma.png" },
+  { name: "Armada Legacy", image: "/logos/Legacy.png", featured: true },
 ]
 
 export default function Portfolio() {

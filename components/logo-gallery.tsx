@@ -53,9 +53,7 @@ function LogoPreview({ name, image, featured }: Logo) {
           alt={`${name} logo`}
           width={featured ? 340 : 166}
           height={featured ? 340 : 166}
-          sizes={featured
-            ? "(max-width: 760px) 44vw, (max-width: 1260px) 18vw, 216px"
-            : "(max-width: 760px) 22vw, (max-width: 1260px) 9vw, 103px"}
+          sizes={`(max-width: 760px) ${featured ? 44 : 22}vw, (max-width: 1260px) 12vw, 148px`}
         />
       </DialogTrigger>
       <DialogContent
