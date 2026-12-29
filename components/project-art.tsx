@@ -28,24 +28,68 @@ function Terrain() {
   )
 }
 
-// Overlapping peaks give the waveform a smooth, irregular outline.
-function peak(x: number, center: number, width: number, height: number) {
-  return height * Math.exp(-(((x - center) / width) ** 2))
+// Each peak drifts a few pixels and rises on its own rhythm.
+const peaks = [
+  // center, width, height, cycles, phase
+  [35, 28, 22, 3, 0],
+  [110, 35, 77, 2, 1.6],
+  [157, 29, 31, 3, 4],
+  [228, 22, 24, 4, 2],
+  [320, 47, 47, 2, 5],
+  [380, 27, 76, 3, 3],
+  [462, 23, 17, 3, 1],
+  [528, 38, 39, 2, 3],
+]
+
+function signalHeight(x: number, time?: number) {
+  return peaks.reduce((sum, [center, width, height, cycles, phase]) => {
+    const angle = (time ?? 0) * cycles + phase
+    const shift = time === undefined ? 0 : 8 * Math.cos(angle)
+    const amplitude = time === undefined ? height : height * (0.88 + 0.22 * Math.sin(angle))
+    return sum + amplitude * Math.exp(-(((x - center - shift) / width) ** 2))
+  }, 9)
 }
 
 function Signal() {
+  const bars = useRef<SVGGElement>(null)
+  const visible = useInView(bars)
+
+  useEffect(() => {
+    if (!visible || !bars.current) return
+    const paths = Array.from(bars.current.children)
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)")
+    let animations: Animation[] = []
+
+    function syncMotion() {
+      animations.forEach(animation => animation.cancel())
+      if (!motion.matches) return
+      // Sample one seamless loop and let the browser interpolate between samples.
+      animations = paths.map((path, i) => {
+        const x = i * 5
+        const base = signalHeight(x)
+        const transform = Array.from({ length: 121 }, (_, frame) =>
+          `scaleY(${signalHeight(x, frame * Math.PI / 60) / base})`
+        )
+        return path.animate({ transform }, { duration: 36000, iterations: Infinity })
+      })
+    }
+
+    syncMotion()
+    motion.addEventListener("change", syncMotion)
+    return () => {
+      motion.removeEventListener("change", syncMotion)
+      animations.forEach(animation => animation.cancel())
+    }
+  }, [visible])
+
   return (
     <>
       <path d="M0 110H550" stroke="#146364" opacity=".5" />
-      <g className="bars" strokeWidth="3" strokeLinecap="round">
+      <g ref={bars} className="bars" strokeWidth="3" strokeLinecap="round">
         {Array.from({ length: 111 }, (_, i) => {
           const x = i * 5
-          const height = Math.round(
-            9 + peak(x, 35, 28, 22) + peak(x, 110, 35, 77) + peak(x, 157, 29, 31)
-            + peak(x, 228, 22, 24) + peak(x, 320, 47, 47) + peak(x, 380, 27, 76)
-            + peak(x, 462, 23, 17) + peak(x, 528, 38, 39)
-          )
-          return <path key={x} style={{ animationDelay: `${i * 24}ms` }} d={`M${x} ${110 - height}v${2 * height}`} stroke={x < 195 || x > 425 ? "#075454" : "#159899"} />
+          const height = signalHeight(x)
+          return <path key={x} d={`M${x} ${110 - height}v${2 * height}`} stroke={x < 195 || x > 425 ? "#075454" : "#159899"} />
         })}
       </g>
       <path d="M275 10V210" stroke="#0c5556" strokeDasharray="3 4" />
