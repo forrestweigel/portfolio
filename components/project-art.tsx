@@ -25,12 +25,50 @@ function Terrain() {
   )
 }
 
-function Signal() {
+function useRandomFlip(running: boolean, initialDelay: number) {
+  const group = useRef<SVGGElement>(null)
+  const previous = useRef(-1)
+
+  useEffect(() => {
+    if (!running || !group.current) return
+    const fields = group.current.querySelectorAll<SVGGraphicsElement>("rect, path")
+    if (fields.length < 2) return
+
+    let timer: number
+    let active: SVGGraphicsElement | undefined
+    function scheduleNext() {
+      active?.classList.remove("flip")
+      timer = window.setTimeout(flip, 1200)
+    }
+
+    function flip() {
+      // Draw uniformly from all indices except the last one.
+      const last = previous.current
+      const choice = Math.floor(Math.random() * (fields.length - (last < 0 ? 0 : 1)))
+      previous.current = last >= 0 && choice >= last ? choice + 1 : choice
+      active = fields[previous.current]
+      active.classList.add("flip")
+      active.addEventListener("animationend", scheduleNext, { once: true })
+    }
+
+    timer = window.setTimeout(flip, initialDelay)
+    return () => {
+      window.clearTimeout(timer)
+      active?.removeEventListener("animationend", scheduleNext)
+      active?.classList.remove("flip")
+    }
+  }, [running, initialDelay])
+
+  return group
+}
+
+function Signal({ running }: { running: boolean }) {
+  const group = useRandomFlip(running, 1600)
   return (
     <>
       <path d="M0 110H550" stroke="#146364" opacity=".5" />
-      <g className="wave">
-        {Array.from({ length: 139 }, (_, i) => {
+      <g ref={group}>
+        {Array.from({ length: 111 }, (_, i) => {
           const peak = Math.sin(i * .076) ** 6
           const height = 5 + (12 + 77 * peak) * (.6 + .4 * Math.cos(i * 2.1))
           return <path key={i} d={`M${i * 5} ${110 - height}v${2 * height}`} stroke={i % 83 < 40 ? "#075454" : "#159899"} strokeWidth="3" strokeLinecap="round" />
@@ -53,34 +91,7 @@ const rows = [
 const inks = ["#076162", "#25afb0", "#73d4cf", "#fff", "#0b8989"]
 
 function Mosaic({ running }: { running: boolean }) {
-  const group = useRef<SVGGElement>(null)
-  const previous = useRef(-1)
-
-  useEffect(() => {
-    if (!running || !group.current) return
-    const fields = group.current.querySelectorAll("rect")
-    if (fields.length < 2) return
-
-    let timer: number
-    let active: SVGRectElement | undefined
-    function flip() {
-      active?.classList.remove("flip")
-      // Draw uniformly from all indices except the last one.
-      const last = previous.current
-      const choice = Math.floor(Math.random() * (fields.length - (last < 0 ? 0 : 1)))
-      previous.current = last >= 0 && choice >= last ? choice + 1 : choice
-      active = fields[previous.current]
-      active.classList.add("flip")
-      timer = window.setTimeout(flip, 3400)
-    }
-
-    timer = window.setTimeout(flip, 900)
-    return () => {
-      window.clearTimeout(timer)
-      active?.classList.remove("flip")
-    }
-  }, [running])
-
+  const group = useRandomFlip(running, 600)
   return (
     <g ref={group} transform="translate(5 20)">
       {rows.map((widths, row) => (
