@@ -41,56 +41,75 @@ function Signal() {
   )
 }
 
-// Separate input rows converge into three ordered bands.
-function Report() {
+// Each row is composed of individual data points and merged cells.
+const rows = [
+  [1, 1, 1, 1, 2, 1, 3, 1, 2, 1, 1],
+  [1, 1, 2, 1, 1, 3, 2, 1, 3],
+  [1, 1, 1, 2, 1, 2, 1, 3, 1, 2],
+  [1, 1, 1, 1, 3, 1, 2, 2, 3],
+  [1, 1, 2, 1, 2, 2, 3, 1, 2],
+]
+const inks = ["#076162", "#25afb0", "#73d4cf", "#fff", "#0b8989"]
+
+function Mosaic() {
   return (
-    <g strokeLinecap="round">
-      {Array.from({ length: 15 }, (_, i) => {
-        const y = 12 + i * 14
-        const band = Math.floor(i / 5)
-        const end = 75 + band * 27 + (i % 5) * 4
-        const start = 105 + (i * 37) % 86
-        const color = ["#149999", "#075354", "#118384"][band]
-        const path = `M${start} ${y} C265 ${y} 297 ${end} 420 ${end} H560`
-        return (
-          <g key={i} stroke={color}>
-            <path d={`M-30 ${y} H${start - 14}`} strokeWidth="6" strokeDasharray="24 10 6 10 40 10" strokeDashoffset={i * 17} />
-            <circle cx={start} cy={y} r="3.5" fill={color} />
-            <path d={path} strokeWidth="1.8" />
-            <path className="data-flow" d={path} pathLength="1" stroke="white" strokeWidth="3" style={{ animationDelay: `${(i * 73) % 480}ms` }} />
-          </g>
-        )
-      })}
+    <g transform="translate(5 20)">
+      {rows.map((widths, row) => (
+        <g key={row} transform={`translate(0 ${row * 36})`}>
+          {widths.map((width, index) => {
+            const column = widths.slice(0, index).reduce((sum, value) => sum + value, 0)
+            const inset = column < 4 ? (5 - column) * 2 : 0
+            const ink = inks[(index * 3 + row * 2 + width) % inks.length]
+            return (
+              <rect
+                key={index}
+                className="tile"
+                x={column * 36 + 3 + inset}
+                y={3 + inset}
+                width={width * 36 - 6 - inset * 2}
+                height={30 - inset * 2}
+                rx={3}
+                fill={ink}
+                style={{ animationDelay: `${column * 56 + row * 32}ms` }}
+              />
+            )
+          })}
+        </g>
+      ))}
     </g>
   )
 }
 
-// Streamlines bend around the negative space of a wing section.
-function Airflow() {
+function Calibration() {
   return (
-    <>
-      {Array.from({ length: 28 }, (_, i) => {
-        const y = 2 + i * 8
-        const upper = i < 14
-        const bend = upper ? (i + 1) * -5 : (28 - i) * 2
-        const path = `M-10 ${y} C82 ${y} 112 ${y + bend} 213 ${y + bend} S388 ${y + 14} 560 ${y - 8}`
-        return (
-          <g key={i}>
-            <path d={path} stroke={upper ? "#5ededd" : "#2fb7b9"} strokeWidth={i % 4 ? 1 : 1.8} opacity=".8" />
-            {i % 3 === 1 && (
-              <path className="slipstream" d={path} pathLength="1" stroke="white" strokeWidth="2.5" strokeLinecap="round" style={{ animationDelay: `${(i * 113) % 650}ms` }} />
-            )}
-          </g>
-        )
-      })}
-      <path d="M-10 110C114 110 118 58 219 58S393 151 560 106" stroke="white" strokeDasharray="5 6" strokeWidth="1.5" />
-      <circle className="pulse" cx="219" cy="58" r="15" fill="#54bebe55" stroke="#9affff" />
-      <circle cx="219" cy="58" r="5" fill="white" />
-    </>
+    <g transform="translate(275 110)" stroke="currentColor">
+      <circle r="196" opacity=".25" />
+      <circle r="158" strokeWidth="10" pathLength="180" strokeDasharray=".22 .78" opacity=".55" />
+      <circle r="135" opacity=".55" />
+      <g className="dial">
+        <circle r="117" stroke="#27b6b6" strokeWidth="18" pathLength="360" strokeDasharray="52 8 12 8 74 26" />
+        <circle r="92" strokeWidth="5" pathLength="120" strokeDasharray=".3 .7" />
+        <path d="M-6 -84H6L0 -74Z" fill="white" stroke="none" />
+      </g>
+      <g transform="scale(1 -1)"><g className="dial inner">
+        <circle r="65" strokeWidth="3" pathLength="360" strokeDasharray="82 38" />
+        <circle r="65" opacity=".3" />
+        <circle cx="65" r="6" fill="white" />
+        <circle r="50" strokeWidth="9" stroke="#42d0ce" pathLength="360" strokeDasharray="35 10 25 110" />
+      </g></g>
+      {[-1, 1].map(side => (
+        <g key={side} transform={`scale(${side} 1)`}>
+          <path d="M104 0H282M165 -8V8M219 -8V8M245 -4V4" />
+          <path d="M221 -12L207 0 221 12" strokeWidth="3" />
+          <path d="M-4 0L-36 -10V-4L-4 5" fill="white" stroke="none" />
+        </g>
+      ))}
+      <circle r="6" fill="#45d8d7" stroke="white" strokeWidth="2" />
+    </g>
   )
 }
 
-const illustrations = { report: Report, terrain: Terrain, aircraft: Airflow, signal: Signal }
+const illustrations = { report: Mosaic, terrain: Terrain, aircraft: Calibration, signal: Signal }
 export type Illustration = keyof typeof illustrations
 
 export function ProjectArt({ kind }: { kind: Illustration }) {
