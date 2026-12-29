@@ -65,8 +65,8 @@ const skills = [
 ]
 
 const sites = [
-  ["Armada Community", "A community hub for tabletop gaming tools, builds, and reference guides.", "armada", "armada.community"],
-  ["Trinity Bend Solutions", "Software, AI analytics, and cloud services for a defense technology company.", "TBSI", "trinitybend.com"],
+  ["Armada Community", "A community hub for tabletop gaming tools, builds, and reference guides.", "armada", "playarchivemtg.com"],
+  ["Trinity Bend Solutions", "Software, AI analytics, and cloud services for a defense technology company.", "TBSI", "www.trinitybend.com"],
 ]
 
 const logos = [
@@ -192,13 +192,13 @@ export default function Portfolio() {
           <h2>Web Design</h2>
           <div className="sites">
             {sites.map(([title, text, image, domain]) => (
-              <a key={domain} href={`https://www.${domain}/`} aria-label={`Visit ${title}`}>
+              <a key={domain} href={`https://${domain}/`} aria-label={`Visit ${title}`}>
                 <Card>
                   <div className="site-preview">
                     <Image src={`/sites/${image}.png`} width={2880} height={1556} sizes="(max-width: 760px) 77vw, (max-width: 1260px) 38vw, 473px" alt={`${title} homepage`} />
                   </div>
                   <CardHeader>
-                    <div className="site-domain">{domain}<ArrowUpRight size={24} aria-hidden /></div>
+                    <div className="site-domain">{domain.replace(/^www\./, "")}<ArrowUpRight size={24} aria-hidden /></div>
                     <h3>{title}</h3>
                     <p>{text}</p>
                   </CardHeader>
