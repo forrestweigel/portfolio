@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { indexable, origin } from "./site"
+import "@fontsource-variable/geist-mono"
 import "./globals.css"
 
 const title = "Forrest Weigel Portfolio"
