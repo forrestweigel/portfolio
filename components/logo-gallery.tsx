@@ -14,7 +14,8 @@ function LogoPreview({ name, image, featured }: Logo) {
   // The button reserves the grid slot. Only its original image leaves the grid.
   useLayoutEffect(() => {
     const button = tile.current
-    if (!panel || !button) return
+    const logo = button?.querySelector("img")
+    if (!panel || !button || !logo) return
 
     const measure = () => {
       const origin = button.getBoundingClientRect()
@@ -25,6 +26,12 @@ function LogoPreview({ name, image, featured }: Logo) {
     }
 
     measure()
+    // Establish the tile position before transitioning the fixed image to center.
+    logo.style.transition = "none"
+    logo.style.transform = "var(--from-tile)"
+    logo.getBoundingClientRect()
+    logo.style.removeProperty("transition")
+    logo.style.removeProperty("transform")
     window.addEventListener("resize", measure)
     window.addEventListener("scroll", measure)
     return () => {
@@ -41,9 +48,7 @@ function LogoPreview({ name, image, featured }: Logo) {
           alt={`${name} logo`}
           width={featured ? 340 : 166}
           height={featured ? 340 : 166}
-          sizes={panel
-            ? "min(92vw, 100dvh - 112px)"
-            : `(max-width: 760px) ${featured ? 44 : 22}vw, (max-width: 1260px) 12vw, 148px`}
+          sizes="min(92vw, 100dvh - 112px, 768px)"
         />
       </DialogTrigger>
       <DialogContent ref={setPanel} variant="viewer" className="logo-preview" aria-describedby={undefined}>

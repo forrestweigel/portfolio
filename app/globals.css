@@ -309,18 +309,15 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 :is(.logo-preview, .case-study) > button svg { width: 28px; height: 28px; stroke-width: 1.75; }
 :is(.logo-preview, .case-study) > button:hover { color: hsl(var(--secondary)); }
 :is(.logo-preview, .case-study)[role="dialog"] > button:focus-visible { outline: 2px solid white; }
-@keyframes expand-logo {
-  from { transform: var(--from-tile); }
-}
-@keyframes collapse-logo {
-  to { transform: var(--from-tile); }
-}
 @keyframes fade-viewer {
   to { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gallery [data-expanded][data-state="open"] img { animation: expand-logo 350ms cubic-bezier(.2,.75,.25,1); }
-  .gallery [data-expanded][data-state="closed"] img { animation: collapse-logo 220ms ease-in forwards; }
+  .gallery [data-expanded] img { transition: transform 350ms cubic-bezier(.2,.75,.25,1); }
+  .gallery [data-expanded][data-state="closed"] img {
+    transform: var(--from-tile);
+    transition: transform 220ms ease-in;
+  }
   .logo-preview[role="dialog"][data-state="closed"] { animation: fade-viewer 220ms ease-in; }
 }
 .contact-row, .footer-row, .footer-row p, .contact-email {
@@ -461,8 +458,8 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
     transition: transform .3s ease;
   }
   .contact-email:is(:hover, :focus-visible)::after { transform: scaleX(1); }
-  .gallery button:not([data-expanded]) img { transition: transform .25s ease; }
-  .gallery button:not([data-expanded]):is(:hover, :focus-visible) img { transform: scale(1.06); }
+  .gallery button:not([data-expanded]) img { transition: scale .25s ease; }
+  .gallery button:not([data-expanded]):is(:hover, :focus-visible) img { scale: 1.06; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
