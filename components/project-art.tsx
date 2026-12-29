@@ -100,11 +100,8 @@ function Calibration() {
       {[-1, 1].map(side => (
         <g key={side} transform={`scale(${side} 1)`}>
           <path d="M104 0H282M165 -8V8M219 -8V8M245 -4V4" />
-          <path d="M221 -12L207 0 221 12" strokeWidth="3" />
-          <path d="M-4 0L-36 -10V-4L-4 5" fill="white" stroke="none" />
         </g>
       ))}
-      <circle r="6" fill="#45d8d7" stroke="white" strokeWidth="2" />
     </g>
   )
 }
