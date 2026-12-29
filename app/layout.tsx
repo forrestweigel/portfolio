@@ -4,7 +4,7 @@ import "@fontsource-variable/geist-mono"
 import "./globals.css"
 
 const title = "Forrest Weigel Portfolio"
-const description = "Forrest Weigel leads software delivery, mentors engineers and designs interfaces for complex data. Explore his architecture, UX and engineering work."
+const description = "Forrest Weigel leads software delivery, mentors engineers, and designs interfaces for complex data. Explore his architecture, UX, and engineering work."
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),

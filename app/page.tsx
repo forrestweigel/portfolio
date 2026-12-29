@@ -26,7 +26,7 @@ const navigation = [
 const leadership = [
   {
     Icon: Layers, title: "Leading Delivery",
-    text: "Turn business requirements into a technical plan, divide work across the team and track progress toward each milestone.",
+    text: "Turn business requirements into a technical plan, divide work across the team, and track progress toward each milestone.",
   },
   {
     Icon: Users, title: "Mentoring Developers",
@@ -34,7 +34,7 @@ const leadership = [
   },
   {
     Icon: GitPullRequest, title: "Improving Workflows",
-    text: "Automate routine code checks, builds and deployments so developers have more time to build and improve features.",
+    text: "Automate routine code checks, builds, and deployments so developers have more time to build and improve features.",
   },
 ]
 
@@ -50,22 +50,22 @@ const experience = [
     description: "Built websites and content management tools through my own company so clients could publish updates independently.",
   },
   {
-    role: "Business Analysis & Full-Stack Development",
+    role: "Business Analyst and Developer",
     company: "Delta Air Lines",
     description: "Translated business requirements into software for Delta Vacations. Built a dashboard for call center employees to track their hours and performance.",
   },
 ]
 
 const skills = [
-  ["Interface Design", "Figma, Adobe Creative Suite, Tailwind CSS"],
-  ["Application Development", "React, TypeScript, JavaScript, Next.js, Node.js"],
-  ["Data and Scripting", "SQL, Oracle, MongoDB, Python"],
-  ["Delivery", "GitLab CI/CD, automated quality checks, semantic versioning"],
+  ["Interface Design", "Figma, Adobe Creative Suite, and Tailwind CSS"],
+  ["Application Development", "React, TypeScript, JavaScript, Next.js, and Node.js"],
+  ["Data and Scripting", "SQL, Oracle, MongoDB, and Python"],
+  ["Delivery", "GitLab CI/CD, automated quality checks, and semantic versioning"],
 ]
 
 const sites = [
   ["Armada Community", "A shared workspace for community members to coordinate projects and track progress.", "armada", "armada.community"],
-  ["Trinity Bend Solutions", "A company website introducing Trinity Bend’s software, AI analytics and cloud integration services.", "TBSI", "trinitybend.com"],
+  ["Trinity Bend Solutions", "A company website introducing Trinity Bend’s software, AI analytics, and cloud integration services.", "TBSI", "trinitybend.com"],
 ]
 
 const logos: { name: string; image: string }[] = [
@@ -124,7 +124,7 @@ export default function Portfolio() {
             <p className="role">
               <span>Senior Engineer</span> <span aria-hidden>•</span> Technical Leadership <span aria-hidden>•</span> Product Design
             </p>
-            <p className="summary">I lead software teams, mentor developers and design applications that make complex data easier to use.</p>
+            <p className="summary">I lead software teams, mentor developers, and design applications that make complex data easier to use.</p>
             <p className="location"><MapPin size={17} aria-hidden />Open to remote work and relocation.</p>
             <div className="actions">
               <Button asChild size="lg"><a href="#projects">See my work <ArrowDown aria-hidden /></a></Button>
@@ -204,7 +204,7 @@ export default function Portfolio() {
           <div className="contact-row">
             <div>
               <h2>Let’s Talk<span>.</span></h2>
-              <p>Open to engineering leadership roles, remote work and relocation.</p>
+              <p>Open to engineering leadership roles, remote work, and relocation.</p>
             </div>
             <a className="contact-email" href={`mailto:${email}`}>
               {email} <ArrowUpRight size={18} aria-hidden />

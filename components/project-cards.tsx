@@ -32,7 +32,7 @@ const projects: Project[] = [
     role: "Software Architect & Project Lead",
     illustration: "terrain",
     challenge: "Users needed to review data from multiple sources on a map. Development also had to align with testing and collection events.",
-    approach: "Designed a common format for the incoming data. Broke the work into tasks, assigned them across the team and coordinated tests and collection events.",
+    approach: "Designed a common format for the incoming data. Broke the work into tasks, assigned them across the team, and coordinated tests and collection events.",
     outcome: "Users can review data from different sources in one map-based interface.",
   },
   {
