@@ -26,15 +26,15 @@ const navigation = [
 
 const leadership = [
   {
-    Icon: Layers, title: "Leading delivery",
+    Icon: Layers, title: "Leading Delivery",
     text: "Turn business requirements into a technical plan, divide work across the team and track progress toward each milestone.",
   },
   {
-    Icon: Users, title: "Mentoring developers",
+    Icon: Users, title: "Mentoring Developers",
     text: "Interview junior developers and support their growth through weekly one-on-ones and code reviews.",
   },
   {
-    Icon: GitPullRequest, title: "Improving workflows",
+    Icon: GitPullRequest, title: "Improving Workflows",
     text: "Automate routine code checks, builds and deployments so developers have more time to build and improve features.",
   },
 ]
@@ -93,9 +93,9 @@ const experience = [
 ]
 
 const skills = [
-  ["Interface design", "Figma, Adobe Creative Suite, Tailwind CSS"],
-  ["Application development", "React, TypeScript, JavaScript, Next.js, Node.js"],
-  ["Data and scripting", "SQL, Oracle, MongoDB, Python"],
+  ["Interface Design", "Figma, Adobe Creative Suite, Tailwind CSS"],
+  ["Application Development", "React, TypeScript, JavaScript, Next.js, Node.js"],
+  ["Data and Scripting", "SQL, Oracle, MongoDB, Python"],
   ["Delivery", "GitLab CI/CD, automated quality checks, semantic versioning"],
 ]
 
@@ -157,7 +157,9 @@ export default function Portfolio() {
           </div>
           <div className="bio">
             <h1>Forrest <span>Weigel</span></h1>
-            <p className="role">Senior Engineer <span>·</span> Technical Leadership &amp; Product Design</p>
+            <p className="role">
+              <span>Senior Engineer</span> <span aria-hidden>•</span> Technical Leadership <span aria-hidden>•</span> Product Design
+            </p>
             <p className="summary">I lead software teams, mentor developers and design applications that make complex data easier to use.</p>
             <p className="location"><MapPin size={17} aria-hidden />Open to remote work and relocation.</p>
             <div className="actions">
@@ -181,7 +183,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="projects" className="wrap">
-          <h2>Application projects</h2>
+          <h2>Application Projects</h2>
           <p className="work-intro">These applications are private. Ask me about the design and engineering decisions behind them.</p>
           <div className="project-grid">
             {projects.map(({ role, title, description, Icon, screenshot }) => (
@@ -225,7 +227,7 @@ export default function Portfolio() {
             </div>
             <div id="qualifications">
               <h2>Qualifications</h2>
-              <h3>Security clearance</h3>
+              <h3>Security Clearance</h3>
               <ul>
                 <li>Active Top Secret · SCI eligible</li>
               </ul>
@@ -234,7 +236,7 @@ export default function Portfolio() {
                 <li>Master’s coursework in Computer Science · Georgia Tech</li>
                 <li>Bachelor’s degree in Computer Science · Minot State University</li>
               </ul>
-              <h3>Technical skills</h3>
+              <h3>Technical Skills</h3>
               <ul>
                 {skills.map(([category, tools]) => (
                   <li key={category}><strong>{category}</strong> · {tools}</li>
@@ -244,7 +246,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="creative" className="wrap">
-          <h2>Design &amp; public work</h2>
+          <h2>Design &amp; Public Work</h2>
           <div className="sites">
             {sites.map(([title, text, image, domain]) => (
               <article key={domain}>
@@ -256,7 +258,7 @@ export default function Portfolio() {
               </article>
             ))}
           </div>
-          <h3 id="logos">Logo design</h3>
+          <h3 id="logos">Logo Design</h3>
           <LogoGallery logos={logos} />
         </section>
       </main>
@@ -264,7 +266,7 @@ export default function Portfolio() {
         <div className="wrap">
           <div className="contact-row">
             <div>
-              <h2>Let’s talk<span>.</span></h2>
+              <h2>Let’s Talk<span>.</span></h2>
               <p>Open to engineering leadership roles, remote work and relocation.</p>
             </div>
             <a className="contact-email" href={`mailto:${email}`}>
