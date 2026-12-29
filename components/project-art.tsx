@@ -1,4 +1,5 @@
-import { useId } from "react"
+import { useEffect, useId, useRef } from "react"
+import { useInView } from "motion/react"
 
 function Terrain() {
   const contour = "M-105 10 C-114 -53 -33 -39 -29 -82 S69 -106 85 -40 S160 22 99 60 S38 45 -15 78 S-104 82 -105 10Z"
@@ -13,10 +14,10 @@ function Terrain() {
         </g>
       ))}
       <path d={route} stroke="white" strokeDasharray="5 5" strokeWidth="1.6" />
-      <path className="trace" d={route} stroke="#42ffff" strokeWidth="3" pathLength="1" />
+      <path className="trace" strokeDasharray=".07 1" strokeDashoffset=".08" d={route} stroke="#42ffff" strokeWidth="3" pathLength="1" />
       {[[112,114],[217,150],[335,66],[440,108]].map(([x,y]) => (
         <g key={x} transform={`translate(${x} ${y})`}>
-          <circle className="pulse" r="19" stroke="#87ffff" fill="#25afb055" />
+          <circle r="19" stroke="#87ffff" fill="#25afb055" />
           <circle r="6" fill="white" stroke="#015354" strokeWidth="3" />
         </g>
       ))}
@@ -51,9 +52,37 @@ const rows = [
 ]
 const inks = ["#076162", "#25afb0", "#73d4cf", "#fff", "#0b8989"]
 
-function Mosaic() {
+function Mosaic({ running }: { running: boolean }) {
+  const group = useRef<SVGGElement>(null)
+  const previous = useRef(-1)
+
+  useEffect(() => {
+    if (!running || !group.current) return
+    const fields = group.current.querySelectorAll("rect")
+    if (fields.length < 2) return
+
+    let timer: number
+    let active: SVGRectElement | undefined
+    function flip() {
+      active?.classList.remove("flip")
+      // Draw uniformly from all indices except the last one.
+      const last = previous.current
+      const choice = Math.floor(Math.random() * (fields.length - (last < 0 ? 0 : 1)))
+      previous.current = last >= 0 && choice >= last ? choice + 1 : choice
+      active = fields[previous.current]
+      active.classList.add("flip")
+      timer = window.setTimeout(flip, 3400)
+    }
+
+    timer = window.setTimeout(flip, 900)
+    return () => {
+      window.clearTimeout(timer)
+      active?.classList.remove("flip")
+    }
+  }, [running])
+
   return (
-    <g transform="translate(5 20)">
+    <g ref={group} transform="translate(5 20)">
       {rows.map((widths, row) => (
         <g key={row} transform={`translate(0 ${row * 36})`}>
           {widths.map((width, index) => {
@@ -63,14 +92,12 @@ function Mosaic() {
             return (
               <rect
                 key={index}
-                className="tile"
                 x={column * 36 + 3 + inset}
                 y={3 + inset}
                 width={width * 36 - 6 - inset * 2}
                 height={30 - inset * 2}
                 rx={3}
                 fill={ink}
-                style={{ animationDelay: `${column * 56 + row * 32}ms` }}
               />
             )
           })}
@@ -109,11 +136,14 @@ function Calibration() {
 const illustrations = { report: Mosaic, terrain: Terrain, aircraft: Calibration, signal: Signal }
 export type Illustration = keyof typeof illustrations
 
-export function ProjectArt({ kind }: { kind: Illustration }) {
+export function ProjectArt({ kind, paused }: { kind: Illustration; paused: boolean }) {
+  const svg = useRef<SVGSVGElement>(null)
+  const visible = useInView(svg)
+  const running = visible && !paused
   const grid = useId()
   const Art = illustrations[kind]
   return (
-    <svg className={`project-art ${kind}`} viewBox="0 0 550 220" aria-hidden fill="none">
+    <svg ref={svg} data-running={running} className={`project-art ${kind}`} viewBox="0 0 550 220" aria-hidden fill="none">
       <defs>
         <pattern id={grid} width="25" height="25" patternUnits="userSpaceOnUse">
           <path d="M0 25V0H25" stroke="currentColor" opacity=".12" />
@@ -121,7 +151,7 @@ export function ProjectArt({ kind }: { kind: Illustration }) {
         </pattern>
       </defs>
       <rect width="550" height="220" fill={`url(#${grid})`} />
-      <Art />
+      <Art running={running} />
     </svg>
   )
 }

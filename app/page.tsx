@@ -147,8 +147,6 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="projects" className="wrap">
-          <h2>Application Projects</h2>
-          <p className="work-intro">Explore the design and engineering decisions behind four private applications. All visuals are illustrative.</p>
           <ProjectCards />
         </section>
         <section id="experience" className="tint">
