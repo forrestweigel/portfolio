@@ -1,3 +1,4 @@
+import { ArrowRight, Check, ChevronDown } from "lucide-react"
 import { useId } from "react"
 
 function Terrain() {
@@ -41,53 +42,75 @@ function Signal() {
   )
 }
 
-function Assembly() {
+function Report() {
   return (
-    <g transform="translate(275 104)" stroke="#095555" strokeLinejoin="round" strokeWidth="1.4">
-      <path d="M-300 111L300 -111M-300 -111L300 111M-125 -60V60M125 -60V60M0 -110V110" strokeDasharray="4 5" opacity=".6"/>
-      {[1,0,-1].map(level => (
-        <g key={level} className="plate" style={{ translate: `0 calc(${level} * var(--plate-gap, 49px))` }}>
-          <path d="M-125 0V10L0 56 125 10V0" fill="#098080" />
-          <path d="M-125 0V10L0 56V46Z" fill="#05494a" />
-          <path d="M-125 0L0 -46 125 0 0 46Z" fill={["#f6ffff","#67dbda","#21b5b5"][level+1]} />
-          {level === -1 && (
-            <g transform="matrix(1 .37 -1 .37 0 0)" strokeWidth="2">
-              {[-20,0,20].map((x,i) => (
-                <g key={x}>
-                  <path d={`M${x} -30v60`} />
-                  <circle cx={x} cy={[-12,14,-6][i]} r="7" fill="#25afb0" />
-                </g>
-              ))}
-            </g>
-          )}
+    <g stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      <rect x="62" y="30" width="177" height="160" rx="10" fill="#087475" />
+      <rect x="56" y="24" width="177" height="160" rx="10" fill="#f6ffff" />
+      <path d="M57 51H232" />
+      {[71,81,91].map(x => <circle key={x} cx={x} cy="38" r="3" stroke="none" fill="#149898" />)}
+      {[66,104].map((y,i) => (
+        <g key={y} transform={`translate(73 ${y})`}>
+          <rect width="143" height="26" rx="4" fill="#d9f6f5" stroke="#4eb2b3" />
+          <path className="entry" pathLength="1" d={i ? "M11 13H82" : "M11 13H115"} strokeWidth="5" />
+          {i === 1 && <ChevronDown x="118" y="4" size={18} />}
         </g>
       ))}
+      <rect x="73" y="147" width="18" height="18" rx="3" fill="#087475" />
+      <Check x="74" y="148" size={16} color="white" strokeWidth={3} />
+      <path d="M101 156H133" strokeWidth="4" />
+      <rect x="161" y="145" width="55" height="22" rx="6" fill="#25afb0" stroke="none" />
+      <ArrowRight className="report-arrow" x="258" y="82" size={54} strokeWidth={1.6} />
+      <g transform="translate(348 24)">
+        <rect x="-9" y="9" width="131" height="160" rx="6" fill="#199899" />
+        <g className="report-sheet">
+          <path d="M0 0H100L133 33V160H0Z" fill="white" />
+          <path d="M100 0V33H133Z" fill="#65d1cf" />
+          <path d="M18 28H69" strokeWidth="7" />
+          <path d="M18 55H114M18 69H114M18 83H83M18 110H114M18 124H114M18 138H65" stroke="#339999" strokeWidth="4" />
+          <circle cx="123" cy="142" r="23" fill="#075757" />
+          <Check x="108" y="127" size={30} color="white" strokeWidth={3} />
+        </g>
+      </g>
     </g>
   )
 }
 
-function Metrics() {
-  const heights = [46,65,88,63,79,102,82,120,104,147]
-  const trend = "M214 131 Q246 130 270 98 T338 85 T412 66 T490 31"
+function Aircraft() {
   return (
-    <>
-      <g transform="translate(126 110) rotate(-90)" strokeWidth="13" strokeLinecap="round">
-        {[78,56,34].map((r,i) => (
-          <g key={r}>
-            <circle r={r} stroke="#235859" />
-            <circle className="meter" r={r} pathLength="100" strokeDasharray={`${82-i*16} 100`} stroke={["#74f9ec","#25afb0","white"][i]} />
+    <g transform="translate(275 110)" stroke="#92efeb" strokeLinejoin="round">
+      <path d="M-260 0H260M0 -110V110M-225 -33V33M225 -33V33" strokeDasharray="4 6" opacity=".55" />
+      <circle r="98" strokeDasharray="2 7" fill="none" opacity=".6" />
+      <g className="airframe" strokeWidth="1.4">
+        <path d="M-6 9L-3 85H3L6 9Z" fill="#78cbca" />
+        {[-1,1].map(side => (
+          <g key={side} transform={`scale(${side} 1)`}>
+            <path d="M0 72L52 58 49 74 0 94Z" fill="#a6e6e4" />
+            <path d="M0 87L49 69" stroke="#0c6265" />
+            <rect x="81" y="-70" width="7" height="122" rx="3" fill="#198182" />
+            <path d="M0 -32L131 -32 209 -21 219 -30 218 -6 140 5 0 7Z" fill="#d7faf7" />
+            <path d="M12 -5L140 -7 215 -15 218 -6 140 5 12 7Z" fill="#46b5b4" />
+            <path d="M131 -32L133 5M36 -32V6M202 -22L203 -5" stroke="#138486" />
+            {[-67,49].map(y => (
+              <g key={y} transform={`translate(84 ${y})`}>
+                <circle r="35" strokeDasharray="3 4" fill="#07767855" />
+                <g className="rotor">
+                  <path d="M-31 -12Q-26 -18 0 0Q29 7 31 12Q26 18 0 0Q-29 -7 -31 -12Z" fill="white" />
+                  <circle r="5" fill="#075556" />
+                </g>
+              </g>
+            ))}
           </g>
         ))}
+        <path d="M0 -78C-22 -76 -19 -4 -7 24L0 33 7 24C19 -4 22 -76 0 -78Z" fill="#efffff" />
+        <path d="M-11 -48Q0 -76 11 -48L9 -36H-9Z" fill="#187475" />
+        <path d="M-10 -25H10M-9 6H9" stroke="#148384" />
       </g>
-      {heights.map((height,i) => <rect className="bar" key={i} x={228+i*27} y={190-height} width="16" height={height} rx="3" fill="#25afb0" opacity={.42+i*.05} />)}
-      <path d={trend} stroke="white" strokeWidth="3" />
-      <circle className="pulse" cx="490" cy="31" r="11" fill="#8effff55" />
-      <circle cx="490" cy="31" r="5" fill="white" />
-    </>
+    </g>
   )
 }
 
-const illustrations = { terrain: Terrain, signal: Signal, assembly: Assembly, metrics: Metrics }
+const illustrations = { report: Report, terrain: Terrain, aircraft: Aircraft, signal: Signal }
 export type Illustration = keyof typeof illustrations
 
 export function ProjectArt({ kind }: { kind: Illustration }) {
