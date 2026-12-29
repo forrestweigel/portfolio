@@ -13,7 +13,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 import { LogoGallery } from "@/components/logo-gallery"
-import { CurrentSection } from "@/components/current-section"
+import { PortfolioMotion } from "@/components/portfolio-motion"
 import { HeroLines } from "@/components/hero-lines"
 import { MobileNavigation } from "@/components/mobile-navigation"
 
@@ -89,7 +89,7 @@ export default function Portfolio() {
   return (
     <>
       <header>
-        <CurrentSection />
+        <PortfolioMotion />
         <div className="wrap masthead">
           <a href="#hero" className="brand" aria-label="Forrest Weigel home">
             <Image src="/logo.svg" width={29} height={38} alt="Forrest Weigel monogram" />

@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { useRef, type PointerEvent } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -53,11 +54,27 @@ const projects: Project[] = [
   },
 ]
 
+function tilt({ currentTarget: card, clientX, clientY, pointerType }: PointerEvent<HTMLDivElement>) {
+  if (pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return
+  const rect = card.getBoundingClientRect()
+  card.style.setProperty("--pitch", `${(0.5 - (clientY - rect.top) / rect.height) * 5}deg`)
+  card.style.setProperty("--yaw", `${((clientX - rect.left) / rect.width - 0.5) * 6}deg`)
+}
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { title, role, illustration, screenshot, challenge, approach, outcome } = project
+  const card = useRef<HTMLDivElement>(null)
+
+  function setOrigin(dialog: HTMLDivElement | null) {
+    if (!dialog || !card.current) return
+    const rect = card.current.getBoundingClientRect()
+    dialog.style.setProperty("--from-x", `${rect.left + rect.width / 2 - window.innerWidth / 2}px`)
+    dialog.style.setProperty("--from-y", `${rect.top + rect.height / 2 - window.innerHeight / 2}px`)
+  }
+
   return (
     <ViewerDialog id={`project:${title}`}>
-      <Card>
+      <Card ref={card} onPointerMove={tilt}>
         <ProjectArt kind={illustration} />
         <CardHeader>
           <p className="project-role">{role}</p>
@@ -72,7 +89,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </DialogTrigger>
         </CardContent>
       </Card>
-      <DialogContent variant="viewer" className="case-study">
+      <DialogContent ref={setOrigin} variant="viewer" className="case-study">
         <div className="case-scroll" tabIndex={0} role="region" aria-label="Project details">
           <ProjectArt kind={illustration} />
           <div className="case-copy">

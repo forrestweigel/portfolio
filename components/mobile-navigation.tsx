@@ -27,7 +27,7 @@ export function MobileNavigation({ links }: { links: readonly (readonly [string,
           container={container}
           align="end"
           aria-label="Main navigation"
-          className="w-56"
+          className="w-56 motion-reduce:animate-none"
           onCloseAutoFocus={(event) => {
             // Let fragment navigation keep focus at the destination. Escape restores the trigger.
             if (navigating.current) event.preventDefault()
