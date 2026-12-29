@@ -64,6 +64,8 @@ function useRandomFlip(running: boolean) {
 
 function Signal() {
   const barCount = 111
+  // Each bar pulses for 840 ms (12% of 7s), leaving 2s still after the last bar.
+  const staggerMs = (5000 - 840) / (barCount - 1)
   return (
     <>
       <path d="M0 110H550" stroke="#146364" opacity=".5" />
@@ -77,7 +79,7 @@ function Signal() {
               d={`M${i * 5} ${110 - height}v${2 * height}`}
               stroke="currentColor"
               color={i % 83 < 40 ? "#075454" : "#159899"}
-              style={{ animationDelay: `${Math.round((i / barCount - 1) * 9000)}ms` }}
+              style={{ animationDelay: `${Math.round(i * staggerMs)}ms` }}
             />
           )
         })}
