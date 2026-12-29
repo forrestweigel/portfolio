@@ -1,10 +1,9 @@
 import Image from "next/image"
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, ChartNoAxesCombined, Database, GitPullRequest,
-  Layers, Mail, MapPin, PanelsTopLeft, SlidersHorizontal, Users, type LucideIcon,
+  ArrowDown, ArrowUp, ArrowUpRight, GitPullRequest,
+  Layers, Mail, MapPin, Users,
 } from "lucide-react"
-import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { ProjectCards } from "@/components/project-cards"
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -36,41 +35,6 @@ const leadership = [
   {
     Icon: GitPullRequest, title: "Improving Workflows",
     text: "Automate routine code checks, builds and deployments so developers have more time to build and improve features.",
-  },
-]
-
-type Project = {
-  title: string
-  role: string
-  description: string
-  Icon: LucideIcon
-  screenshot?: { src: string; alt: string }
-}
-
-const projects: Project[] = [
-  {
-    title: "Army Intelligence Application",
-    Icon: PanelsTopLeft,
-    role: "Lead Frontend Developer",
-    description: "Designed the entire interface for reviewing intelligence information and led frontend development. Made the technical and design decisions that shaped how users navigate and interpret the data.",
-  },
-  {
-    title: "Data Collection Software",
-    Icon: Database,
-    role: "Software Architect & Project Lead",
-    description: "Designed a common data format so users could review multiple sources in one interface. Managed delivery, from creating and assigning tasks to coordinating tests and data collection events.",
-  },
-  {
-    title: "Stalker Setup Application",
-    Icon: SlidersHorizontal,
-    role: "Application Architect",
-    description: "Gathered requirements directly from users in the field and designed the application architecture from the ground up. The tool guides users through Stalker configuration.",
-  },
-  {
-    title: "Delta Call Center Dashboard",
-    Icon: ChartNoAxesCombined,
-    role: "Cloud Migration Lead",
-    description: "Led a multinational team moving all Delta Vacations internal tools to the cloud and migrating from Classic ASP to .NET. Redesigned personal dashboards so call center employees could review hours and track performance metrics in one place.",
   },
 ]
 
@@ -184,35 +148,8 @@ export default function Portfolio() {
         </section>
         <section id="projects" className="wrap">
           <h2>Application Projects</h2>
-          <p className="work-intro">These applications are private. Ask me about the design and engineering decisions behind them.</p>
-          <div className="project-grid">
-            {projects.map(({ role, title, description, Icon, screenshot }) => (
-              <Card key={title}>
-                {screenshot ? (
-                  <AspectRatio ratio={16 / 9}>
-                    <Image
-                      src={screenshot.src}
-                      alt={screenshot.alt}
-                      fill
-                      sizes="(max-width: 700px) 89vw, (max-width: 1260px) 45vw, 550px"
-                      className="rounded-t-lg object-contain"
-                    />
-                  </AspectRatio>
-                ) : (
-                  <div className="project-art" aria-hidden="true">
-                    <Icon size={48} strokeWidth={1.5} />
-                  </div>
-                )}
-                <CardHeader>
-                  <CardTitle><h3>{title}</h3></CardTitle>
-                  <p className="project-role">{role}</p>
-                </CardHeader>
-                <CardContent>
-                  <p>{description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <p className="work-intro">Explore the design and engineering decisions behind four private applications. All visuals are illustrative.</p>
+          <ProjectCards />
         </section>
         <section id="experience" className="tint">
           <div className="wrap pair">
