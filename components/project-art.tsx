@@ -77,7 +77,7 @@ function Signal() {
               d={`M${i * 5} ${110 - height}v${2 * height}`}
               stroke={i % 83 < 40 ? "#075454" : "#159899"}
               transform={`scale(1 ${(.18 + .82 * Math.sin(phase * Math.PI) ** 2).toFixed(3)})`}
-              style={{ animationDelay: `${Math.round((phase - 1) * 5880)}ms` }}
+              style={{ animationDelay: `${Math.round((phase - 1) * 9000)}ms` }}
             />
           )
         })}

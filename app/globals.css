@@ -223,7 +223,7 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .case-study[role="dialog"][data-state="closed"] { animation: fade-viewer .16s ease-out; }
   .project-art .trace { animation: trace-route 9s ease-in-out infinite; }
   .project-art .flip { transform-box: fill-box; transform-origin: center; animation: flip-tile .8s ease-in-out; }
-  .wave-bars path { animation: signal-wave 5.88s ease-in-out infinite; }
+  .wave-bars path { animation: signal-wave 9s ease-in-out infinite; }
   .project-art .dial { animation: calibrate 10s ease-in-out infinite alternate; }
   .project-art .dial.inner { animation-duration: 7s; }
   .project-art[data-running="false"] :is(.trace, .dial, .wave-bars path) { animation-play-state: paused; }
