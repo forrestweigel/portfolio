@@ -82,7 +82,7 @@ export function PortfolioMotion() {
     intro.addEventListener("pointermove", move)
     intro.addEventListener("pointerleave", reset)
     pointer.addEventListener("change", reset)
-    const stop = inView(".columns article, .gallery", element => {
+    const stop = inView(".columns article", element => {
       element.querySelectorAll<SVGGeometryElement>("svg > *").forEach(shape => {
         shape.style.setProperty("--length", String(shape.getTotalLength()))
       })
