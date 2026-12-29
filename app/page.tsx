@@ -1,6 +1,6 @@
 import Image from "next/image"
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, GitPullRequest,
+  ArrowDown, ArrowUp, ArrowUpRight, CodeXml, GitPullRequest, GraduationCap, ShieldCheck,
   Layers, Mail, MapPin, Users,
 } from "lucide-react"
 import { ProjectCards } from "@/components/project-cards"
@@ -42,7 +42,7 @@ const experience = [
   {
     role: "Senior Engineer",
     company: "Trinity Bend Solutions Inc.",
-    description: "Lead frontend development from design through delivery. Translate user feedback into engineering tasks and demonstrate new features to senior stakeholders.",
+    description: "Lead frontend design and architecture for Army intelligence software. Turn feedback from the field into engineering tasks and demonstrate new features to senior stakeholders.",
   },
   {
     role: "Freelance Developer",
@@ -52,7 +52,7 @@ const experience = [
   {
     role: "Business Analyst and Developer",
     company: "Delta Air Lines",
-    description: "Translated business requirements into software for Delta Vacations. Built a dashboard for call center employees to track their hours and performance.",
+    description: "Led a multinational team migrating Delta Vacations’ internal tools to the cloud and moving Classic ASP applications to .NET. Redesigned the dashboard employees use to track hours and performance.",
   },
 ]
 
@@ -155,28 +155,33 @@ export default function Portfolio() {
           <div className="wrap pair">
             <div id="about">
               <h2>Experience</h2>
-              {experience.map(({ role, company, description }) => (
-                <div key={company}>
-                  <h3>{role} · {company}</h3>
-                  <p>{description}</p>
-                </div>
-              ))}
+              <ol className="timeline">
+                {experience.map(({ role, company, description }) => (
+                  <li key={company}>
+                    <h3>{role}</h3>
+                    <p className="company">{company}</p>
+                    <p>{description}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
             <div id="qualifications">
               <h2>Qualifications</h2>
-              <h3>Security Clearance</h3>
+              <h3><ShieldCheck size={22} aria-hidden />Security Clearance</h3>
               <ul>
-                <li>Active Top Secret · SCI eligible</li>
+                <li className="font-semibold">Active Top Secret · SCI eligible</li>
               </ul>
-              <h3>Education</h3>
+              <Separator />
+              <h3><GraduationCap size={22} aria-hidden />Education</h3>
               <ul>
-                <li>Master’s coursework in Computer Science · Georgia Tech</li>
-                <li>Bachelor’s degree in Computer Science · Minot State University</li>
+                <li>Master’s coursework in Computer Science <span>Georgia Tech</span></li>
+                <li>Bachelor’s degree in Computer Science <span>Minot State University</span></li>
               </ul>
-              <h3>Technical Skills</h3>
-              <ul>
+              <Separator />
+              <h3><CodeXml size={22} aria-hidden />Technical Skills</h3>
+              <ul className="skills">
                 {skills.map(([category, tools]) => (
-                  <li key={category}><strong>{category}</strong> · {tools}</li>
+                  <li key={category}><strong>{category}</strong> {tools}</li>
                 ))}
               </ul>
             </div>

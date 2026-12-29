@@ -140,11 +140,11 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 .role { color: hsl(var(--primary)); font-size: clamp(18px, 1.55vw, 21px); font-weight: 600; letter-spacing: -.03em; line-height: 1.3; margin: 28px 0 14px; text-wrap: balance; }
 .role [aria-hidden] { color: var(--logo-cyan); }
 .summary { font-size: clamp(16px, 1.32vw, 19px); max-width: 47ch; text-wrap: pretty; }
-.location, .project-role, .project-number, #qualifications strong, .contact-email {
+.location, .project-role, .project-number, .company, #qualifications :is(span, strong), .contact-email {
   font-family: "Geist Mono Variable", ui-monospace, monospace;
 }
 .location { gap: 8px; margin: 20px 0 32px; font-size: 14px; letter-spacing: -.025em; }
-.location svg, .columns svg { color: hsl(var(--primary)); flex: none; }
+.location svg, .columns svg, #qualifications svg { color: hsl(var(--primary)); flex: none; }
 .actions { gap: 14px; }
 .portrait { position: relative; width: 87%; margin: auto; isolation: isolate; }
 .portrait img { width: 100%; aspect-ratio: 5/6; object-fit: cover; object-position: 50% 20%; border-radius: 50% 50% 8px 8px; box-shadow: 16px 16px var(--logo-light); }
@@ -217,14 +217,47 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
 @media (max-width: 700px) {
   .project-grid { grid-template-columns: 1fr; }
 }
-.pair { grid-template-columns: repeat(2,1fr); gap: 6%; }
-#qualifications strong { font-size: .9em; font-weight: 600; }
-#qualifications ul { list-style: disc; padding-inline-start: 1.2em; }
-#qualifications li { text-wrap: pretty; }
-#qualifications li::marker { color: hsl(var(--primary)); }
-#qualifications li + li { margin-top: 6px; }
-#qualifications strong { color: hsl(var(--foreground)); }
-#experience h3 { margin-top: 24px; font-size: 18px; text-wrap: balance; }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7%; }
+#experience h2 { margin-bottom: 30px; }
+#experience h3 { margin: 0; font-size: 20px; text-wrap: balance; }
+.timeline li { position: relative; padding-left: 28px; }
+.timeline li:not(:last-child) { padding-bottom: 32px; }
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto -12px 5px;
+  width: 1px;
+  background: var(--logo-light);
+}
+.timeline li::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid hsl(var(--primary));
+  border-radius: 50%;
+  background: white;
+}
+.timeline li:first-child::after {
+  background: hsl(var(--primary));
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--logo-cyan) 20%, transparent);
+}
+.company, #qualifications :is(span, strong) {
+  display: block;
+  margin-top: 4px;
+  color: hsl(var(--primary));
+  font-size: 13px;
+  line-height: 1.45;
+}
+.company, #qualifications strong { font-weight: 600; }
+.company { margin-bottom: 8px; }
+#qualifications h3 { display: flex; align-items: center; gap: 12px; }
+#qualifications ul { display: grid; gap: 10px; margin: 8px 0 0 34px; font-size: 15px; line-height: 1.45; }
+#qualifications [data-orientation] { margin-block: 18px; }
+#qualifications .skills { grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 16px; }
+#qualifications strong { margin-bottom: 3px; }
 .sites { grid-template-columns: repeat(2,1fr); gap: 28px 20px; font-size: 15px; }
 .site-preview { overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 10px; margin-bottom: 18px; }
 .sites h3 { font-size: 19px; color: hsl(var(--primary)); }
@@ -402,12 +435,12 @@ h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 36px; }
   .bio .actions a:last-child { animation-delay: 365ms; }
   .portrait::after { animation: float-accent 3.6s ease-in-out; translate: var(--x, 0px) var(--y, 0px); }
 
-  .columns .in-view svg > * {
+  .in-view svg > * {
     stroke-dasharray: var(--length);
     animation: draw .8s ease-out backwards;
   }
-  .columns article:nth-child(2) svg > * { animation-delay: 90ms; }
-  .columns article:nth-child(3) svg > * { animation-delay: 180ms; }
+  .in-view:nth-of-type(2) svg > * { animation-delay: 90ms; }
+  .in-view:nth-of-type(3) svg > * { animation-delay: 180ms; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .site-preview img { transition: transform .48s ease-out; }
